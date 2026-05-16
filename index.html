@@ -1,0 +1,1923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>IRONPEAK — Gym Management System</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet"/>
+
+  <style>
+    /* ── RESET & BASE ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    :root {
+      --bg:         #0b0d12;
+      --bg2:        #10131a;
+      --bg3:        #161920;
+      --card:       #1a1d27;
+      --border:     #22263a;
+      --border2:    #2c3050;
+      --accent:     #f5a623;
+      --accent-dim: #c47d0e;
+      --accent-glow:rgba(245,166,35,0.14);
+      --red:        #e84057;
+      --green:      #2ecc71;
+      --blue:       #3d8ef8;
+      --text:       #e8eaf0;
+      --text2:      #8a8fa8;
+      --text3:      #4a4f68;
+      --font-d:     'Bebas Neue', sans-serif;
+      --font-h:     'Oswald', sans-serif;
+      --font-b:     'DM Sans', sans-serif;
+      --r:          10px;
+      --r2:         16px;
+    }
+
+    body {
+      font-family: var(--font-b);
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.6;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    @keyframes pulse-ring {
+      0%   { transform: scale(1);   opacity: 0.6; }
+      100% { transform: scale(1.6); opacity: 0; }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50%       { transform: translateY(-10px); }
+    }
+    @keyframes ticker {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes shimmer {
+      0%   { background-position: -400px 0; }
+      100% { background-position: 400px 0; }
+    }
+
+    .fade-up { animation: fadeUp 0.7s ease both; }
+    .fade-up-1 { animation-delay: 0.1s; }
+    .fade-up-2 { animation-delay: 0.2s; }
+    .fade-up-3 { animation-delay: 0.3s; }
+    .fade-up-4 { animation-delay: 0.4s; }
+    .fade-up-5 { animation-delay: 0.55s; }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 0 60px;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(11,13,18,0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      transition: background 0.3s;
+    }
+
+    .navbar.scrolled {
+      background: rgba(11,13,18,0.97);
+      border-bottom-color: var(--border);
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-logo {
+      width: 42px; height: 42px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dim));
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+      color: #0b0d12;
+      box-shadow: 0 4px 16px rgba(245,166,35,0.25);
+      flex-shrink: 0;
+    }
+
+    .nav-name {
+      font-family: var(--font-d);
+      font-size: 26px;
+      font-weight: 400;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .nav-name span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      padding: 8px 16px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text2);
+      border-radius: var(--r);
+      transition: all 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      background: rgba(255,255,255,0.05);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 22px;
+      border-radius: var(--r);
+      font-family: var(--font-b);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text2);
+      border: 1.5px solid var(--border2);
+    }
+
+    .btn-ghost:hover {
+      color: var(--text);
+      border-color: var(--text3);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-dim));
+      color: #0b0d12;
+      font-weight: 700;
+      box-shadow: 0 4px 16px rgba(245,166,35,0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 24px rgba(245,166,35,0.35);
+    }
+
+    .btn-lg { padding: 14px 32px; font-size: 16px; border-radius: 12px; }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1.5px solid var(--border2);
+      font-weight: 600;
+    }
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* ── HAMBURGER ── */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 6px;
+    }
+    .hamburger span {
+      width: 22px; height: 2px;
+      background: var(--text2);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    /* ── MOBILE MENU ── */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 70px; left: 0; right: 0;
+      background: var(--bg2);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 24px;
+      z-index: 999;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      padding: 12px 16px;
+      color: var(--text2);
+      border-radius: var(--r);
+      font-weight: 500;
+      font-size: 15px;
+      transition: all 0.2s;
+    }
+    .mobile-menu a:hover { background: var(--card); color: var(--text); }
+    .mobile-menu .mobile-btns {
+      display: flex;
+      gap: 10px;
+      margin-top: 8px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .mobile-menu .mobile-btns .btn { flex: 1; justify-content: center; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 24px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* background mesh */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(245,166,35,0.08) 0%, transparent 65%),
+        radial-gradient(ellipse 40% 40% at 80% 60%, rgba(61,142,248,0.05) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 40% at 20% 80%, rgba(155,89,182,0.04) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    /* grid lines */
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 0%, transparent 80%);
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(245,166,35,0.08);
+      border: 1px solid rgba(245,166,35,0.25);
+      color: var(--accent);
+      font-family: var(--font-h);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 7px 20px;
+      border-radius: 30px;
+      margin-bottom: 28px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: pulse-ring 1.5s ease-out infinite;
+      position: relative;
+    }
+
+    .hero h1 {
+      font-family: var(--font-d);
+      font-size: clamp(72px, 12vw, 140px);
+      font-weight: 400;
+      line-height: 0.88;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      position: relative;
+      z-index: 1;
+      margin-bottom: 28px;
+    }
+
+    .hero h1 .line-1 { color: var(--text); display: block; }
+    .hero h1 .line-2 {
+      display: block;
+      background: linear-gradient(90deg, var(--accent) 0%, #ffd166 50%, var(--accent) 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 3s linear infinite;
+    }
+    .hero h1 .line-3 { color: var(--text); display: block; }
+
+    .hero-sub {
+      max-width: 560px;
+      color: var(--text2);
+      font-size: 17px;
+      line-height: 1.75;
+      margin-bottom: 44px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-sub strong { color: var(--text); }
+
+    .hero-cta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+      margin-bottom: 64px;
+    }
+
+    .hero-stats {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      position: relative;
+      z-index: 1;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .hero-stat {
+      padding: 20px 36px;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero-stat + .hero-stat::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 20%; bottom: 20%;
+      width: 1px;
+      background: var(--border);
+    }
+
+    .hero-stat strong {
+      display: block;
+      font-family: var(--font-d);
+      font-size: 42px;
+      font-weight: 400;
+      color: var(--accent);
+      letter-spacing: 2px;
+      line-height: 1;
+    }
+
+    .hero-stat span {
+      font-family: var(--font-h);
+      font-size: 11px;
+      color: var(--text3);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-top: 4px;
+      display: block;
+      font-weight: 500;
+    }
+
+    /* ── TICKER ── */
+    .ticker-section {
+      overflow: hidden;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg2);
+      padding: 14px 0;
+    }
+
+    .ticker-track {
+      display: flex;
+      gap: 0;
+      animation: ticker 28s linear infinite;
+      width: max-content;
+    }
+
+    .ticker-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 32px;
+      font-family: var(--font-h);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--text3);
+      white-space: nowrap;
+      border-right: 1px solid var(--border);
+    }
+
+    .ticker-item i { color: var(--accent); font-size: 13px; }
+
+    /* ── SECTION BASE ── */
+    section { padding: 100px 0; }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-h);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .section-eyebrow::before {
+      content: '';
+      width: 20px; height: 2px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    .section-title {
+      font-family: var(--font-d);
+      font-size: clamp(44px, 6vw, 70px);
+      font-weight: 400;
+      line-height: 0.95;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--text);
+      margin-bottom: 18px;
+    }
+
+    .section-title span { color: var(--accent); }
+
+    .section-sub {
+      color: var(--text2);
+      font-size: 16px;
+      max-width: 540px;
+      line-height: 1.8;
+      font-weight: 400;
+    }
+
+    /* ── FEATURES ── */
+    .features-section { background: var(--bg); }
+
+    .features-intro {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+    .features-intro .section-sub { margin: 0 auto; }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .feature-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r2);
+      padding: 30px 28px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .feature-card:hover {
+      border-color: var(--border2);
+      transform: translateY(-4px);
+    }
+
+    .feature-card:hover::before { opacity: 1; }
+
+    .feature-card.featured {
+      background: linear-gradient(135deg, rgba(245,166,35,0.07), var(--card));
+      border-color: rgba(245,166,35,0.3);
+    }
+
+    .feature-card.featured::before { opacity: 1; }
+
+    .feature-icon {
+      width: 52px; height: 52px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+      margin-bottom: 20px;
+    }
+
+    .fi-orange { background: rgba(245,166,35,0.12); color: var(--accent); }
+    .fi-blue   { background: rgba(61,142,248,0.12);  color: var(--blue); }
+    .fi-green  { background: rgba(46,204,113,0.12);  color: var(--green); }
+    .fi-red    { background: rgba(232,64,87,0.12);   color: var(--red); }
+    .fi-purple { background: rgba(155,89,182,0.12);  color: #9b59b6; }
+    .fi-teal   { background: rgba(26,188,156,0.12);  color: #1abc9c; }
+
+    .feature-card h3 {
+      font-family: var(--font-h);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .feature-card p {
+      color: var(--text2);
+      font-size: 14.5px;
+      line-height: 1.75;
+    }
+
+    .feature-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(245,166,35,0.1);
+      border: 1px solid rgba(245,166,35,0.25);
+      color: var(--accent);
+      font-family: var(--font-h);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-top: 14px;
+    }
+
+    /* ── HOW IT WORKS ── */
+    .how-section { background: var(--bg2); }
+
+    .how-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .how-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .how-step {
+      display: flex;
+      gap: 20px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--border);
+      cursor: default;
+      transition: all 0.2s;
+    }
+
+    .how-step:last-child { border-bottom: none; }
+
+    .how-step:hover .step-num {
+      background: var(--accent);
+      color: #0b0d12;
+      border-color: var(--accent);
+    }
+
+    .step-num {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      border: 2px solid var(--border2);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-h);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text3);
+      flex-shrink: 0;
+      transition: all 0.25s;
+    }
+
+    .step-body h4 {
+      font-family: var(--font-h);
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text);
+      margin-bottom: 6px;
+      margin-top: 8px;
+    }
+
+    .step-body p { color: var(--text2); font-size: 14.5px; line-height: 1.75; }
+
+    .how-visual {
+      position: relative;
+    }
+
+    .dashboard-preview {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r2);
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .preview-topbar {
+      background: var(--bg2);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .preview-dots { display: flex; gap: 6px; }
+    .preview-dots span {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+    }
+    .preview-dots span:nth-child(1) { background: #e84057; }
+    .preview-dots span:nth-child(2) { background: var(--accent); }
+    .preview-dots span:nth-child(3) { background: var(--green); }
+
+    .preview-bar {
+      flex: 1;
+      background: var(--bg3);
+      border-radius: 4px;
+      height: 20px;
+      padding: 0 10px;
+      display: flex;
+      align-items: center;
+      font-size: 10px;
+      color: var(--text3);
+      font-family: monospace;
+    }
+
+    .preview-body {
+      padding: 18px;
+      display: flex;
+      gap: 14px;
+    }
+
+    .preview-sidebar {
+      width: 80px;
+      background: var(--bg2);
+      border-radius: 8px;
+      padding: 12px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .preview-nav-item {
+      height: 8px;
+      border-radius: 4px;
+      background: var(--border);
+    }
+
+    .preview-nav-item.active {
+      background: var(--accent);
+      opacity: 0.7;
+    }
+
+    .preview-main { flex: 1; display: flex; flex-direction: column; gap: 10px; }
+
+    .preview-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .preview-stat-box {
+      background: var(--bg2);
+      border-radius: 6px;
+      padding: 10px 8px;
+    }
+
+    .preview-stat-box .ps-val {
+      font-family: var(--font-d);
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1;
+    }
+
+    .preview-stat-box .ps-lbl {
+      height: 5px;
+      background: var(--border);
+      border-radius: 3px;
+      margin-top: 5px;
+      width: 70%;
+    }
+
+    .preview-stat-box.s-orange .ps-val { color: var(--accent); }
+    .preview-stat-box.s-green  .ps-val { color: var(--green); }
+    .preview-stat-box.s-blue   .ps-val { color: var(--blue); }
+
+    .preview-table-placeholder {
+      background: var(--bg2);
+      border-radius: 6px;
+      padding: 10px;
+    }
+
+    .preview-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 6px;
+      align-items: center;
+    }
+
+    .preview-row:last-child { margin-bottom: 0; }
+
+    .preview-avatar {
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .preview-line { height: 6px; border-radius: 3px; background: var(--border); flex: 1; }
+    .preview-badge { width: 32px; height: 10px; border-radius: 10px; flex-shrink: 0; }
+
+    /* ── ROLES ── */
+    .roles-section { background: var(--bg); }
+
+    .roles-intro { text-align: center; margin-bottom: 56px; }
+    .roles-intro .section-sub { margin: 0 auto; }
+
+    .roles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .role-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r2);
+      padding: 36px 30px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s;
+    }
+
+    .role-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .role-card.admin-card::after   { background: var(--accent); }
+    .role-card.trainer-card::after { background: var(--blue); }
+    .role-card.member-card::after  { background: var(--green); }
+
+    .role-card:hover { transform: translateY(-6px); border-color: var(--border2); }
+    .role-card:hover::after { opacity: 1; }
+
+    .role-avatar {
+      width: 80px; height: 80px;
+      border-radius: 20px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 32px;
+      margin: 0 auto 20px;
+    }
+
+    .admin-card   .role-avatar { background: rgba(245,166,35,0.1); color: var(--accent); }
+    .trainer-card .role-avatar { background: rgba(61,142,248,0.1);  color: var(--blue); }
+    .member-card  .role-avatar { background: rgba(46,204,113,0.1);  color: var(--green); }
+
+    .role-card h3 {
+      font-family: var(--font-d);
+      font-size: 32px;
+      font-weight: 400;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .role-card p {
+      color: var(--text2);
+      font-size: 14.5px;
+      line-height: 1.75;
+      margin-bottom: 24px;
+    }
+
+    .role-features {
+      list-style: none;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .role-features li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--text2);
+    }
+
+    .role-features li i {
+      font-size: 11px;
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .admin-card   .role-features li i { background: rgba(245,166,35,0.12); color: var(--accent); }
+    .trainer-card .role-features li i { background: rgba(61,142,248,0.12);  color: var(--blue); }
+    .member-card  .role-features li i { background: rgba(46,204,113,0.12);  color: var(--green); }
+
+    /* ── STATS SECTION ── */
+    .stats-section {
+      background: linear-gradient(135deg, rgba(245,166,35,0.05) 0%, var(--bg2) 50%, rgba(61,142,248,0.04) 100%);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 80px 0;
+    }
+
+    .stats-big-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+    }
+
+    .stats-big-item {
+      text-align: center;
+      padding: 20px;
+      position: relative;
+    }
+
+    .stats-big-item + .stats-big-item::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 20%; bottom: 20%;
+      width: 1px;
+      background: var(--border);
+    }
+
+    .stats-big-item .big-num {
+      font-family: var(--font-d);
+      font-size: 72px;
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: 3px;
+      color: var(--text);
+      display: block;
+    }
+
+    .stats-big-item .big-num span { color: var(--accent); }
+    .stats-big-item .big-label {
+      font-family: var(--font-h);
+      font-size: 12px;
+      color: var(--text2);
+      margin-top: 8px;
+      display: block;
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      font-weight: 500;
+    }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials-section { background: var(--bg); }
+
+    .testimonials-intro { text-align: center; margin-bottom: 56px; }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .testimonial-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r2);
+      padding: 28px;
+      transition: border-color 0.2s;
+    }
+
+    .testimonial-card:hover { border-color: var(--border2); }
+
+    .testimonial-stars {
+      display: flex;
+      gap: 3px;
+      margin-bottom: 16px;
+    }
+
+    .testimonial-stars i { color: var(--accent); font-size: 13px; }
+
+    .testimonial-text {
+      color: var(--text2);
+      font-size: 14px;
+      line-height: 1.75;
+      margin-bottom: 20px;
+      font-style: italic;
+    }
+
+    .testimonial-text::before { content: '"'; color: var(--accent); font-size: 20px; line-height: 0; vertical-align: -6px; margin-right: 4px; }
+    .testimonial-text::after  { content: '"'; color: var(--accent); font-size: 20px; line-height: 0; vertical-align: -6px; margin-left:  4px; }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .t-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-h);
+      font-size: 14px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .t-name { font-family: var(--font-h); font-weight: 600; color: var(--text); font-size: 15px; letter-spacing: 0.5px; }
+    .t-role { font-size: 12px; color: var(--text3); }
+
+    /* ── PRICING ── */
+    .pricing-section { background: var(--bg2); }
+
+    .pricing-intro { text-align: center; margin-bottom: 56px; }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .pricing-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r2);
+      padding: 36px 30px;
+      position: relative;
+      transition: all 0.3s;
+    }
+
+    .pricing-card.popular {
+      background: linear-gradient(135deg, rgba(245,166,35,0.07), var(--card));
+      border-color: rgba(245,166,35,0.4);
+      transform: scale(1.04);
+    }
+
+    .pricing-card:hover { transform: translateY(-4px); }
+    .pricing-card.popular:hover { transform: scale(1.04) translateY(-4px); }
+
+    .popular-badge {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, var(--accent), var(--accent-dim));
+      color: #0b0d12;
+      font-family: var(--font-h);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      padding: 5px 16px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+
+    .pricing-plan {
+      font-family: var(--font-h);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--text3);
+      margin-bottom: 12px;
+    }
+
+    .pricing-price {
+      margin-bottom: 8px;
+    }
+
+    .pricing-price .amount {
+      font-family: var(--font-d);
+      font-size: 60px;
+      font-weight: 400;
+      color: var(--text);
+      line-height: 1;
+      letter-spacing: 2px;
+    }
+
+    .pricing-price .currency {
+      font-family: var(--font-h);
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--text2);
+      vertical-align: top;
+      margin-top: 10px;
+      display: inline-block;
+    }
+
+    .pricing-price .period { font-size: 14px; color: var(--text3); }
+
+    .pricing-desc {
+      color: var(--text2);
+      font-size: 14px;
+      line-height: 1.7;
+      margin-bottom: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pricing-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .pricing-features li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--text2);
+    }
+
+    .pricing-features li i.fa-check { color: var(--green); }
+    .pricing-features li i.fa-xmark { color: var(--text3); }
+    .pricing-features li.disabled    { opacity: 0.4; }
+
+    /* ── CTA SECTION ── */
+    .cta-section {
+      background: var(--bg);
+      padding: 100px 0;
+    }
+
+    .cta-box {
+      background: linear-gradient(135deg, rgba(245,166,35,0.08), rgba(61,142,248,0.05));
+      border: 1px solid rgba(245,166,35,0.2);
+      border-radius: 24px;
+      padding: 70px 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-box::before {
+      content: '';
+      position: absolute;
+      top: -80px; left: 50%;
+      transform: translateX(-50%);
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(245,166,35,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .cta-box h2 {
+      font-family: var(--font-d);
+      font-size: clamp(48px, 7vw, 80px);
+      font-weight: 400;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      letter-spacing: -1px;
+      color: var(--text);
+      position: relative;
+      z-index: 1;
+      margin-bottom: 16px;
+    }
+
+    .cta-box h2 span { color: var(--accent); }
+
+    .cta-box p {
+      color: var(--text2);
+      font-size: 16px;
+      max-width: 500px;
+      margin: 0 auto 40px;
+      line-height: 1.75;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-buttons {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      padding: 64px 0 32px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 48px;
+    }
+
+    .footer-brand p {
+      color: var(--text2);
+      font-size: 14px;
+      line-height: 1.75;
+      margin-top: 14px;
+      max-width: 280px;
+    }
+
+    .footer-col h4 {
+      font-family: var(--font-h);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--text3);
+      margin-bottom: 16px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer-links a {
+      font-size: 14px;
+      color: var(--text2);
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--accent); }
+
+    .footer-bottom {
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-bottom p {
+      font-size: 13px;
+      color: var(--text3);
+    }
+
+    .footer-bottom p span { color: var(--accent); }
+
+    .footer-social {
+      display: flex;
+      gap: 10px;
+    }
+
+    .social-btn {
+      width: 36px; height: 36px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text3);
+      font-size: 14px;
+      transition: all 0.2s;
+    }
+
+    .social-btn:hover {
+      background: var(--accent-glow);
+      border-color: rgba(245,166,35,0.3);
+      color: var(--accent);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .navbar { padding: 0 28px; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .how-grid { grid-template-columns: 1fr; }
+      .dashboard-preview { display: none; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    }
+
+    @media (max-width: 768px) {
+      .navbar { padding: 0 20px; }
+      .nav-actions .btn-ghost { display: none; }
+      .hero { padding: 100px 20px 60px; }
+      .hero-stats { flex-direction: column; gap: 0; }
+      .hero-stat + .hero-stat::before { width: 60%; height: 1px; top: 0; left: 20%; }
+      .features-grid { grid-template-columns: 1fr; }
+      .roles-grid { grid-template-columns: 1fr; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .pricing-grid { grid-template-columns: 1fr; }
+      .pricing-card.popular { transform: scale(1); }
+      .stats-big-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+      .stats-big-item + .stats-big-item::before { display: none; }
+      .cta-box { padding: 48px 24px; }
+      .container { padding: 0 20px; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+      section { padding: 60px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════════════════════════
+       NAVBAR
+  ══════════════════════════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand">
+      <div class="nav-logo"><i class="fa-solid fa-dumbbell"></i></div>
+      <div class="nav-name">IRON<span>PEAK</span></div>
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#how-it-works">How It Works</a></li>
+      <li><a href="#roles">User Roles</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <a href="signin.html" class="btn btn-ghost">Sign In</a>
+      <a href="register.html" class="btn btn-primary">Get Started <i class="fa-solid fa-arrow-right" style="font-size:12px;"></i></a>
+    </div>
+
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#features" onclick="toggleMenu()">Features</a>
+    <a href="#how-it-works" onclick="toggleMenu()">How It Works</a>
+    <a href="#roles" onclick="toggleMenu()">User Roles</a>
+    <a href="#pricing" onclick="toggleMenu()">Pricing</a>
+    <a href="#testimonials" onclick="toggleMenu()">Reviews</a>
+    <div class="mobile-btns">
+      <a href="index.html" class="btn btn-outline">Sign In</a>
+      <a href="register.html" class="btn btn-primary">Get Started</a>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════
+       HERO
+  ══════════════════════════════ -->
+  <section class="hero" id="home">
+    <div class="hero-eyebrow fade-up">
+      <span></span> All-in-One Gym Management Platform
+    </div>
+
+    <h1 class="fade-up fade-up-1">
+      <span class="line-1">Run Your</span>
+      <span class="line-2">Gym Smarter.</span>
+      <span class="line-3">Not Harder.</span>
+    </h1>
+
+    <p class="hero-sub fade-up fade-up-2">
+      IRONPEAK gives <strong>Admins, Trainers, and Members</strong> a powerful,
+      unified platform to manage memberships, schedule classes,
+      track attendance, and process payments — all in one place.
+    </p>
+
+    <div class="hero-cta fade-up fade-up-3">
+      <a href="register.html" class="btn btn-primary btn-lg">
+        <i class="fa-solid fa-rocket"></i> Start Free Today
+      </a>
+      <a href="#how-it-works" class="btn btn-outline btn-lg">
+        <i class="fa-solid fa-play"></i> See How It Works
+      </a>
+    </div>
+
+    <div class="hero-stats fade-up fade-up-4">
+      <div class="hero-stat">
+        <strong>1,200+</strong>
+        <span>Members Managed</span>
+      </div>
+      <div class="hero-stat">
+        <strong>48</strong>
+        <span>Classes / Week</span>
+      </div>
+      <div class="hero-stat">
+        <strong>$24K+</strong>
+        <span>Revenue Tracked</span>
+      </div>
+      <div class="hero-stat">
+        <strong>98%</strong>
+        <span>Uptime</span>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════
+       TICKER
+  ══════════════════════════════ -->
+  <div class="ticker-section">
+    <div class="ticker-track">
+      <!-- duplicated for seamless loop -->
+      <div class="ticker-item"><i class="fa-solid fa-users"></i> Member Management</div>
+      <div class="ticker-item"><i class="fa-solid fa-calendar-days"></i> Class Scheduling</div>
+      <div class="ticker-item"><i class="fa-solid fa-credit-card"></i> Payment Tracking</div>
+      <div class="ticker-item"><i class="fa-solid fa-clipboard-check"></i> Attendance System</div>
+      <div class="ticker-item"><i class="fa-solid fa-chart-bar"></i> Analytics & Reports</div>
+      <div class="ticker-item"><i class="fa-solid fa-person-running"></i> Trainer Management</div>
+      <div class="ticker-item"><i class="fa-solid fa-shield-halved"></i> Role-Based Access</div>
+      <div class="ticker-item"><i class="fa-solid fa-mobile-screen"></i> Mobile Friendly</div>
+      <div class="ticker-item"><i class="fa-solid fa-users"></i> Member Management</div>
+      <div class="ticker-item"><i class="fa-solid fa-calendar-days"></i> Class Scheduling</div>
+      <div class="ticker-item"><i class="fa-solid fa-credit-card"></i> Payment Tracking</div>
+      <div class="ticker-item"><i class="fa-solid fa-clipboard-check"></i> Attendance System</div>
+      <div class="ticker-item"><i class="fa-solid fa-chart-bar"></i> Analytics & Reports</div>
+      <div class="ticker-item"><i class="fa-solid fa-person-running"></i> Trainer Management</div>
+      <div class="ticker-item"><i class="fa-solid fa-shield-halved"></i> Role-Based Access</div>
+      <div class="ticker-item"><i class="fa-solid fa-mobile-screen"></i> Mobile Friendly</div>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════
+       FEATURES
+  ══════════════════════════════ -->
+  <section class="features-section" id="features">
+    <div class="container">
+      <div class="features-intro">
+        <div class="section-eyebrow">Platform Features</div>
+        <h2 class="section-title">Everything Your Gym <span>Needs</span></h2>
+        <p class="section-sub">A complete toolkit built for gym owners, coaches, and members. No extra software. No complexity.</p>
+      </div>
+
+      <div class="features-grid">
+
+        <div class="feature-card featured">
+          <div class="feature-icon fi-orange"><i class="fa-solid fa-users"></i></div>
+          <h3>Member Management</h3>
+          <p>Add, edit, and track every member. Monitor active vs expired plans, contact info, assigned trainers, and membership history at a glance.</p>
+          <div class="feature-tag"><i class="fa-solid fa-star"></i> Core Feature</div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon fi-blue"><i class="fa-solid fa-calendar-days"></i></div>
+          <h3>Class Scheduling</h3>
+          <p>Schedule unlimited weekly classes, assign trainers, set capacity limits, and let members browse and book sessions directly from their dashboard.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon fi-green"><i class="fa-solid fa-credit-card"></i></div>
+          <h3>Payment Tracking</h3>
+          <p>Record cash, POS, and bank transfer payments. Generate transaction history, track monthly revenue, and flag overdue accounts instantly.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon fi-purple"><i class="fa-solid fa-clipboard-check"></i></div>
+          <h3>Attendance System</h3>
+          <p>Mark daily check-ins by member or class. View real-time attendance rate, absentee reports, and daily summaries — all in one screen.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon fi-red"><i class="fa-solid fa-chart-line"></i></div>
+          <h3>Reports & Analytics</h3>
+          <p>Get a bird's-eye view of gym performance. Revenue trends, membership growth, most booked classes, and daily attendance charts — all visual.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon fi-teal"><i class="fa-solid fa-person-running"></i></div>
+          <h3>Trainer Profiles</h3>
+          <p>Manage your coaching staff with individual profiles, specialty tags, assigned member counts, class schedules, and performance ratings.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════
+       HOW IT WORKS
+  ══════════════════════════════ -->
+  <section class="how-section" id="how-it-works">
+    <div class="container">
+      <div class="how-grid">
+
+        <div>
+          <div class="section-eyebrow">How It Works</div>
+          <h2 class="section-title">Up & Running in <span>Minutes</span></h2>
+          <p class="section-sub" style="margin-bottom:40px;">No technical setup. No training required. Just sign up and your gym is live.</p>
+
+          <div class="how-steps">
+            <div class="how-step">
+              <div class="step-num">01</div>
+              <div class="step-body">
+                <h4>Create Your Account</h4>
+                <p>Register as an Admin and set up your gym profile. Takes less than 2 minutes to get your dashboard live.</p>
+              </div>
+            </div>
+            <div class="how-step">
+              <div class="step-num">02</div>
+              <div class="step-body">
+                <h4>Add Members & Trainers</h4>
+                <p>Import or manually add your staff and member base. Assign trainers to members and set their membership plans.</p>
+              </div>
+            </div>
+            <div class="how-step">
+              <div class="step-num">03</div>
+              <div class="step-body">
+                <h4>Schedule Classes</h4>
+                <p>Build your weekly class timetable — assign trainers, set capacity, date, and time for each session.</p>
+              </div>
+            </div>
+            <div class="how-step">
+              <div class="step-num">04</div>
+              <div class="step-body">
+                <h4>Track, Manage & Grow</h4>
+                <p>Monitor attendance daily, collect payments, view reports and make data-driven decisions to grow your gym.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dashboard Preview Mock -->
+        <div class="how-visual">
+          <div class="dashboard-preview">
+            <div class="preview-topbar">
+              <div class="preview-dots">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="preview-bar">ironpeak.app/admin-dashboard</div>
+            </div>
+            <div class="preview-body">
+              <div class="preview-sidebar">
+                <div class="preview-nav-item active"></div>
+                <div class="preview-nav-item"></div>
+                <div class="preview-nav-item"></div>
+                <div class="preview-nav-item"></div>
+                <div class="preview-nav-item"></div>
+                <div class="preview-nav-item"></div>
+              </div>
+              <div class="preview-main">
+                <div class="preview-stats">
+                  <div class="preview-stat-box s-orange">
+                    <div class="ps-val">248</div>
+                    <div class="ps-lbl"></div>
+                  </div>
+                  <div class="preview-stat-box s-green">
+                    <div class="ps-val">196</div>
+                    <div class="ps-lbl"></div>
+                  </div>
+                  <div class="preview-stat-box s-blue">
+                    <div class="ps-val">$24K</div>
+                    <div class="ps-lbl"></div>
+                  </div>
+                </div>
+                <div class="preview-table-placeholder">
+                  <div class="preview-row">
+                    <div class="preview-avatar" style="background:#3d8ef840;"></div>
+                    <div class="preview-line"></div>
+                    <div class="preview-badge" style="background:rgba(46,204,113,0.3); border-radius:10px;"></div>
+                  </div>
+                  <div class="preview-row">
+                    <div class="preview-avatar" style="background:#f5a62340;"></div>
+                    <div class="preview-line" style="width:55%;flex:none;"></div>
+                    <div class="preview-badge" style="background:rgba(245,166,35,0.3); border-radius:10px;"></div>
+                  </div>
+                  <div class="preview-row">
+                    <div class="preview-avatar" style="background:#9b59b640;"></div>
+                    <div class="preview-line"></div>
+                    <div class="preview-badge" style="background:rgba(232,64,87,0.3); border-radius:10px;"></div>
+                  </div>
+                  <div class="preview-row">
+                    <div class="preview-avatar" style="background:#2ecc7140;"></div>
+                    <div class="preview-line" style="width:70%;flex:none;"></div>
+                    <div class="preview-badge" style="background:rgba(46,204,113,0.3); border-radius:10px;"></div>
+                  </div>
+                </div>
+                <!-- Mini bar chart -->
+                <div style="background:var(--bg2); border-radius:6px; padding:10px; display:flex; align-items:flex-end; gap:5px; height:70px;">
+                  <div style="flex:1;background:rgba(245,166,35,0.3);border-radius:3px 3px 0 0;height:50%;"></div>
+                  <div style="flex:1;background:rgba(245,166,35,0.3);border-radius:3px 3px 0 0;height:70%;"></div>
+                  <div style="flex:1;background:rgba(245,166,35,0.3);border-radius:3px 3px 0 0;height:45%;"></div>
+                  <div style="flex:1;background:rgba(245,166,35,0.3);border-radius:3px 3px 0 0;height:80%;"></div>
+                  <div style="flex:1;background:rgba(245,166,35,0.3);border-radius:3px 3px 0 0;height:60%;"></div>
+                  <div style="flex:1;background:var(--accent);border-radius:3px 3px 0 0;height:100%;box-shadow:0 0 8px rgba(245,166,35,0.4);"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Floating badges -->
+          <div style="position:absolute; top:-16px; right:-16px; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:10px 16px; display:flex; align-items:center; gap:10px; box-shadow:0 8px 24px rgba(0,0,0,0.4);">
+            <div style="width:32px;height:32px;background:rgba(46,204,113,0.15);border-radius:8px;display:flex;align-items:center;justify-content:center;"><i class="fa-solid fa-arrow-trend-up" style="color:var(--green);font-size:14px;"></i></div>
+            <div>
+              <div style="font-family:var(--font-d);font-size:18px;font-weight:800;color:var(--text);line-height:1;">+18%</div>
+              <div style="font-size:10px;color:var(--text3);letter-spacing:1px;">Revenue Growth</div>
+            </div>
+          </div>
+
+          <div style="position:absolute; bottom:20px; left:-20px; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:10px 16px; display:flex; align-items:center; gap:10px; box-shadow:0 8px 24px rgba(0,0,0,0.4);">
+            <div style="width:32px;height:32px;background:rgba(245,166,35,0.15);border-radius:8px;display:flex;align-items:center;justify-content:center;"><i class="fa-solid fa-user-check" style="color:var(--accent);font-size:13px;"></i></div>
+            <div>
+              <div style="font-family:var(--font-d);font-size:18px;font-weight:800;color:var(--text);line-height:1;">84</div>
+              <div style="font-size:10px;color:var(--text3);letter-spacing:1px;">Today's Check-ins</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════
+       STATS BAND
+  ══════════════════════════════ -->
+  <div class="stats-section">
+    <div class="container">
+      <div class="stats-big-grid">
+        <div class="stats-big-item">
+          <span class="big-num">1,200<span>+</span></span>
+          <span class="big-label">Members Tracked</span>
+        </div>
+        <div class="stats-big-item">
+          <span class="big-num">$2.4<span>M</span></span>
+          <span class="big-label">Revenue Processed</span>
+        </div>
+        <div class="stats-big-item">
+          <span class="big-num">48<span>K</span></span>
+          <span class="big-label">Classes Scheduled</span>
+        </div>
+        <div class="stats-big-item">
+          <span class="big-num">99<span>%</span></span>
+          <span class="big-label">Customer Satisfaction</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════
+       USER ROLES
+  ══════════════════════════════ -->
+  <section class="roles-section" id="roles">
+    <div class="container">
+      <div class="roles-intro">
+        <div class="section-eyebrow">User Roles</div>
+        <h2 class="section-title">Built for <span>Everyone</span> in Your Gym</h2>
+        <p class="section-sub">Three distinct dashboards, each perfectly tailored to the needs of every user type.</p>
+      </div>
+
+      <div class="roles-grid">
+
+        <!-- Admin -->
+        <div class="role-card admin-card">
+          <div class="role-avatar"><i class="fa-solid fa-shield-halved"></i></div>
+          <h3>Admin</h3>
+          <p>Full control over every aspect of your gym. Manage staff, members, finances, and operations from a powerful central dashboard.</p>
+          <ul class="role-features">
+            <li><i class="fa-solid fa-check"></i> Manage all members & trainers</li>
+            <li><i class="fa-solid fa-check"></i> Record & track all payments</li>
+            <li><i class="fa-solid fa-check"></i> Schedule and manage classes</li>
+            <li><i class="fa-solid fa-check"></i> View full reports & analytics</li>
+            <li><i class="fa-solid fa-check"></i> Monitor daily attendance</li>
+            <li><i class="fa-solid fa-check"></i> Manage expiry & renewals</li>
+          </ul>
+        </div>
+
+        <!-- Trainer -->
+        <div class="role-card trainer-card">
+          <div class="role-avatar"><i class="fa-solid fa-person-running"></i></div>
+          <h3>Trainer</h3>
+          <p>A focused portal for coaches to view their assigned members, upcoming classes, and weekly schedule — nothing extra, nothing missing.</p>
+          <ul class="role-features">
+            <li><i class="fa-solid fa-check"></i> View assigned members</li>
+            <li><i class="fa-solid fa-check"></i> Track member attendance</li>
+            <li><i class="fa-solid fa-check"></i> View upcoming class schedule</li>
+            <li><i class="fa-solid fa-check"></i> View weekly overview</li>
+            <li><i class="fa-solid fa-check"></i> Member contact details</li>
+            <li><i class="fa-solid fa-check"></i> Personal trainer profile</li>
+          </ul>
+        </div>
+
+        <!-- Member -->
+        <div class="role-card member-card">
+          <div class="role-avatar"><i class="fa-solid fa-id-card"></i></div>
+          <h3>Member</h3>
+          <p>Members get a personal portal to track their membership, book classes, view payment history, and see their attendance records.</p>
+          <ul class="role-features">
+            <li><i class="fa-solid fa-check"></i> View membership status</li>
+            <li><i class="fa-solid fa-check"></i> Browse & book classes</li>
+            <li><i class="fa-solid fa-check"></i> Payment history</li>
+            <li><i class="fa-solid fa-check"></i> Attendance log</li>
+            <li><i class="fa-solid fa-check"></i> Profile management</li>
+            <li><i class="fa-solid fa-check"></i> Expiry date tracking</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════
+       TESTIMONIALS
+  ══════════════════════════════ -->
+  <section class="testimonials-section" id="testimonials">
+    <div class="container">
+      <div class="testimonials-intro">
+        <div class="section-eyebrow">Testimonials</div>
+        <h2 class="section-title">What Gym Owners <span>Say</span></h2>
+      </div>
+
+      <div class="testimonials-grid">
+
+        <div class="testimonial-card">
+          <div class="testimonial-stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="testimonial-text">IRONPEAK completely replaced 3 spreadsheets we used to manage members. The attendance and payment tracking alone saves us 5 hours a week.</p>
+          <div class="testimonial-author">
+            <div class="t-avatar" style="background:rgba(245,166,35,0.15); color:var(--accent);">MR</div>
+            <div>
+              <div class="t-name">Marcus Reid</div>
+              <div class="t-role">Owner, Iron Edge Fitness</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="testimonial-text">As a trainer, my dashboard shows exactly who my clients are, when they checked in, and what classes are coming up. It's everything I need in one place.</p>
+          <div class="testimonial-author">
+            <div class="t-avatar" style="background:rgba(61,142,248,0.15); color:var(--blue);">SL</div>
+            <div>
+              <div class="t-name">Sarah Lee</div>
+              <div class="t-role">Head Trainer, FitCore Studio</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+          </div>
+          <p class="testimonial-text">I can book classes and check my membership status from my phone without calling the gym. The member portal is clean and super easy to use.</p>
+          <div class="testimonial-author">
+            <div class="t-avatar" style="background:rgba(46,204,113,0.15); color:var(--green);">AJ</div>
+            <div>
+              <div class="t-name">Alex Johnson</div>
+              <div class="t-role">Member since 2024</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════
+       PRICING
+  ══════════════════════════════ -->
+  <section class="pricing-section" id="pricing">
+    <div class="container">
+      <div class="pricing-intro">
+        <div class="section-eyebrow">Pricing</div>
+        <h2 class="section-title">Simple, <span>Transparent</span> Plans</h2>
+        <p class="section-sub" style="margin:0 auto;">No hidden fees. Start free, scale as you grow.</p>
+      </div>
+
+      <div class="pricing-grid">
+
+        <!-- Starter -->
+        <div class="pricing-card">
+          <div class="pricing-plan">Starter</div>
+          <div class="pricing-price">
+            <span class="currency">$</span><span class="amount">0</span>
+            <span class="period"> / month</span>
+          </div>
+          <p class="pricing-desc">Perfect for small gyms just getting started.</p>
+          <ul class="pricing-features">
+            <li><i class="fa-solid fa-check"></i> Up to 50 Members</li>
+            <li><i class="fa-solid fa-check"></i> 2 Trainer Accounts</li>
+            <li><i class="fa-solid fa-check"></i> Attendance Tracking</li>
+            <li><i class="fa-solid fa-check"></i> Basic Reports</li>
+            <li class="disabled"><i class="fa-solid fa-xmark"></i> Payment Management</li>
+            <li class="disabled"><i class="fa-solid fa-xmark"></i> Class Scheduling</li>
+            <li class="disabled"><i class="fa-solid fa-xmark"></i> Analytics Dashboard</li>
+          </ul>
+          <a href="register.html" class="btn btn-outline" style="width:100%; justify-content:center;">Get Started Free</a>
+        </div>
+
+        <!-- Pro — Popular -->
+        <div class="pricing-card popular">
+          <div class="popular-badge"><i class="fa-solid fa-bolt"></i> Most Popular</div>
+          <div class="pricing-plan">Pro</div>
+          <div class="pricing-price">
+            <span class="currency">$</span><span class="amount">49</span>
+            <span class="period"> / month</span>
+          </div>
+          <p class="pricing-desc">Everything you need to run a professional gym.</p>
+          <ul class="pricing-features">
+            <li><i class="fa-solid fa-check"></i> Unlimited Members</li>
+            <li><i class="fa-solid fa-check"></i> Unlimited Trainers</li>
+            <li><i class="fa-solid fa-check"></i> Attendance Tracking</li>
+            <li><i class="fa-solid fa-check"></i> Full Reports & Analytics</li>
+            <li><i class="fa-solid fa-check"></i> Payment Management</li>
+            <li><i class="fa-solid fa-check"></i> Class Scheduling</li>
+            <li><i class="fa-solid fa-check"></i> Member Self-Service Portal</li>
+          </ul>
+          <a href="register.html" class="btn btn-primary" style="width:100%; justify-content:center;">Start 14-Day Free Trial</a>
+        </div>
+
+        <!-- Enterprise -->
+        <div class="pricing-card">
+          <div class="pricing-plan">Enterprise</div>
+          <div class="pricing-price">
+            <span class="amount" style="font-size:40px;">Custom</span>
+          </div>
+          <p class="pricing-desc">For gym chains and large fitness facilities.</p>
+          <ul class="pricing-features">
+            <li><i class="fa-solid fa-check"></i> Everything in Pro</li>
+            <li><i class="fa-solid fa-check"></i> Multi-Branch Support</li>
+            <li><i class="fa-solid fa-check"></i> Custom Branding</li>
+            <li><i class="fa-solid fa-check"></i> Dedicated Support</li>
+            <li><i class="fa-solid fa-check"></i> API Access</li>
+            <li><i class="fa-solid fa-check"></i> Advanced Analytics</li>
+            <li><i class="fa-solid fa-check"></i> SLA Guarantee</li>
+          </ul>
+          <a href="#" class="btn btn-outline" style="width:100%; justify-content:center;">Contact Sales</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════
+       CTA SECTION
+  ══════════════════════════════ -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-box">
+        <h2>Ready to <span>Level Up</span> Your Gym?</h2>
+        <p>Join gym owners already using IRONPEAK to save time, reduce admin work, and grow their business.</p>
+        <div class="cta-buttons">
+          <a href="register.html" class="btn btn-primary btn-lg">
+            <i class="fa-solid fa-rocket"></i> Create Free Account
+          </a>
+          <a href="index.html" class="btn btn-outline btn-lg">
+            <i class="fa-solid fa-right-to-bracket"></i> Sign In
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════
+       FOOTER
+  ══════════════════════════════ -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+
+        <div class="footer-brand">
+          <div class="nav-brand" style="margin-bottom:0;">
+            <div class="nav-logo"><i class="fa-solid fa-dumbbell"></i></div>
+            <div class="nav-name">IRON<span>PEAK</span></div>
+          </div>
+          <p>The all-in-one gym management platform for modern fitness businesses. Built for admins, trainers, and members.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul class="footer-links">
+            <li><a href="#features">Features</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#roles">User Roles</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Access</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Login</a></li>
+            <li><a href="register.html">Register</a></li>
+            <li><a href="admin-dashboard.html">Admin Demo</a></li>
+            <li><a href="member-dashboard.html">Member Demo</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul class="footer-links">
+            <li><a href="#">Documentation</a></li>
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2025 <span>IRONPEAK</span>. All rights reserved. Built with ❤️ for gym owners.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#" class="social-btn"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="social-btn"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#" class="social-btn"><i class="fa-brands fa-linkedin"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ── Inline JS for navbar scroll + mobile menu ── -->
+  <script>
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // Mobile menu toggle
+    function toggleMenu() {
+      document.getElementById('mobileMenu').classList.toggle('open');
+    }
+
+    // Smooth close on nav link click
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('mobileMenu').classList.remove('open');
+      });
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Trainers — IRONPEAK Gym</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body class="dashboard-body">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon"><i class="fa-solid fa-dumbbell"></i></div>
+      <div>
+        <div class="brand-text">IRON<span>PEAK</span></div>
+        <div class="brand-sub">Management</div>
+      </div>
+    </div>
+    <div class="sidebar-user">
+      <div class="user-avatar">SA</div>
+      <div class="user-info">
+        <div class="user-name">Super Admin</div>
+        <div class="user-role">Administrator</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Main</div>
+      <a href="admin-dashboard.html" class="nav-item"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+      <a href="members.html" class="nav-item"><i class="fa-solid fa-users"></i> Members <span class="nav-badge">248</span></a>
+      <a href="trainers.html" class="nav-item active"><i class="fa-solid fa-person-running"></i> Trainers</a>
+      <a href="classes.html" class="nav-item"><i class="fa-solid fa-calendar-days"></i> Classes</a>
+      <div class="nav-section-label">Finance</div>
+      <a href="payments.html" class="nav-item"><i class="fa-solid fa-credit-card"></i> Payments</a>
+      <div class="nav-section-label">Operations</div>
+      <a href="attendance.html" class="nav-item"><i class="fa-solid fa-clipboard-check"></i> Attendance</a>
+      <a href="reports.html" class="nav-item"><i class="fa-solid fa-chart-bar"></i> Reports</a>
+    </nav>
+    <div class="nav-logout">
+      <a href="index.html" class="nav-item"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+    </div>
+  </aside>
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="topbar-title">Trainers</div>
+      <div class="topbar-breadcrumb">
+        <span>Home</span><span class="bc-sep">/</span><span class="bc-current">Trainers Management</span>
+      </div>
+    </div>
+    <div class="topbar-search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" id="trainersSearch" placeholder="Search trainers…" />
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-btn"><i class="fa-solid fa-bell"></i><span class="badge-dot"></span></div>
+      <div class="topbar-avatar">SA</div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="main-content">
+
+    <div class="page-header">
+      <div class="page-header-left">
+        <h1>Trainers Management</h1>
+        <p>Manage your coaching staff and assignments</p>
+      </div>
+      <div class="page-header-right">
+        <button class="btn btn-primary" id="addTrainerBtn">
+          <i class="fa-solid fa-user-plus"></i> Add Trainer
+        </button>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-grid" style="grid-template-columns: repeat(4, 1fr); margin-bottom:24px;">
+      <div class="stat-card accent-orange">
+        <div class="stat-card-top"><div class="stat-icon orange"><i class="fa-solid fa-person-running"></i></div></div>
+        <div class="stat-value">12</div>
+        <div class="stat-label">Total Trainers</div>
+      </div>
+      <div class="stat-card accent-green">
+        <div class="stat-card-top"><div class="stat-icon green"><i class="fa-solid fa-circle-check"></i></div></div>
+        <div class="stat-value">10</div>
+        <div class="stat-label">Active</div>
+      </div>
+      <div class="stat-card accent-blue">
+        <div class="stat-card-top"><div class="stat-icon blue"><i class="fa-solid fa-calendar"></i></div></div>
+        <div class="stat-value">8</div>
+        <div class="stat-label">Classes Today</div>
+      </div>
+      <div class="stat-card accent-purple">
+        <div class="stat-card-top"><div class="stat-icon purple"><i class="fa-solid fa-users"></i></div></div>
+        <div class="stat-value">196</div>
+        <div class="stat-label">Assigned Members</div>
+      </div>
+    </div>
+
+    <!-- Trainer Cards Grid -->
+    <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap:18px; margin-bottom:28px;" id="trainerCardsGrid">
+
+      <!-- Trainer Card 1 -->
+      <div class="card" style="transition:border-color 0.2s;" id="trainerCard-1">
+        <div class="card-body">
+          <div style="display:flex; align-items:flex-start; gap:14px; margin-bottom:16px;">
+            <div class="mini-avatar blue" style="width:52px;height:52px;border-radius:14px;font-size:18px;">JD</div>
+            <div style="flex:1;">
+              <div style="font-weight:700;font-size:16px;color:var(--text-primary);">Coach James Davis</div>
+              <div style="font-size:12px;color:var(--accent);font-weight:600;margin-top:2px;">HIIT & Strength Training</div>
+              <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">+1 555-1001 · james@ironpeak.com</div>
+            </div>
+            <span class="badge badge-active">Active</span>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-bottom:14px;">
+            <div style="text-align:center; background:var(--bg-secondary); border-radius:var(--radius); padding:10px 6px;">
+              <div style="font-family:var(--font-display);font-size:22px;font-weight:800;color:var(--text-primary);">28</div>
+              <div style="font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;">Members</div>
+            </div>
+            <div style="text-align:center; background:var(--bg-secondary); border-radius:var(--radius); padding:10px 6px;">
+              <div style="font-family:var(--font-display);font-size:22px;font-weight:800;color:var(--text-primary);">12</div>
+              <div style="font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;">Classes/Wk</div>
+            </div>
+            <div style="text-align:center; background:var(--bg-secondary); border-radius:var(--radius); padding:10px 6px;">
+              <div style="font-family:var(--font-display);font-size:22px;font-weight:800;color:var(--accent);">4.9</div>
+              <div style="font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;">Rating</div>
+            </div>
+          </div>
+
+          <div class="actions-cell">
+            <button class="btn btn-info btn-sm" style="flex:1;" data-id="1" data-action="view-trainer"><i class="fa-solid fa-eye"></i> View</button>
+            <button class="btn btn-secondary btn-sm" style="flex:1;" data-id="1" data-action="edit-trainer"><i class="fa-solid fa-pen"></i> Edit</button>
+            <button class="btn btn-danger btn-icon btn-sm" data-id="1" data-action="delete-trainer"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trainer Card 2 -->
+      <div class="card" id="trainerCard-2">
+        <div class="card-body">
+          <div style="display:flex; align-items:flex-start; gap:14px; margin-bottom:16px;">
+            <div class="mini-avatar green" style="width:52px;height:52px;border-radius:14px;font-size:18px;">SL</div>
+            <div style="flex:1;">
+              <div style="font-weight:700;font-size:16px;color:var(--text-primary);">Sarah Lee</div>
+              <div style="font-size:12px;color:var(--accent);font-weight:600;margin-top:2px;">Yoga & Pilates</div>
+              <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">+1 555-1002 · sarah@ironpeak.com</div>
+            </div>
+            <span class="badge badge-active">Active</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-bottom:14px;">
+            <div style="text-align:center; background:var(--bg-secondary); border-radius:var(--radius); padding:10px 6px;">
+              <div style="font-family:var(--font-display);font-size:22px;font-weight:800;color:var(--text-primary);">22</div>
+              <div style="font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;">Members</div>
+            </div>
+            <div style="text-align:center; background:var(--bg-secondary); border-radius:var(--radius); padding:10px 6px;">
+              <div style="font-family:var(--font-display);font-size:22px;font-weight:800;color:var(--text-primary);">8</div>
+              <div style="font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;">Classes/Wk</div>
+            </div>
+            <div style="text-align:center; background:var(--bg-secondary); border-radius:var(--radius); padding:10px 6px;">
+              <div style="font-family:var(--font-display);font-size:22px;font-weight:800;color:var(--accent);">4.8</div>
+              <div style="font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;">Rating</div>
+            </div>
+          </div>
+          <div class="actions-cell">
+            <button class="btn btn-info btn-sm" style="flex:1;" data-id="2" data-action="view-trainer"><i class="fa-solid fa-eye"></i> View</button>
+            <button class="btn btn-secondary btn-sm" style="flex:1;" data-id="2" data-action="edit-trainer"><i class="fa-solid fa-pen"></i> Edit</button>
+            <button class="btn btn-danger btn-icon btn-sm" data-id="2" data-action="delete-trainer"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trainer Card 3 -->
+      <div class="card" id="trainerCard-3">
+        <div class="card-body">
+          <div style="display:flex; align-items:flex-start; gap:14px; margin-bottom:16px;">
+            <div class="mini-avatar orange" style="width:52px;height:52px;border-radius:14px;font-size:18px;">MT</div>
+            <div style="flex:1;">
+              <div style="font-weight:700;font-size:16px;color:var(--text-primary);">Mike Torres</div>
+              <div style="font-size:12px;color:var(--accent);font-weight:600;margin-top:2px;">Powerlifting & CrossFit</div>
+              <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">+1 555-1003 · mike@ironpeak.com</div>
+            </div>
+            <span class="badge badge-active">Active</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-bottom:14px;">
+            <div style="text-align:center; background:var(--bg-secondary); border-radius:var(--radius); padding:10px 6px;">
+              <div style="font-family:var(--font-display);font-size:22px;font-weight:800;color:var(--text-primary);">18</div>
+              <div style="font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;">Members</div>
+            </div>
+            <div style="text-align:center; background:var(--bg-secondary); border-radius:var(--radius); padding:10px 6px;">
+              <div style="font-family:var(--font-display);font-size:22px;font-weight:800;color:var(--text-primary);">10</div>
+              <div style="font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;">Classes/Wk</div>
+            </div>
+            <div style="text-align:center; background:var(--bg-secondary); border-radius:var(--radius); padding:10px 6px;">
+              <div style="font-family:var(--font-display);font-size:22px;font-weight:800;color:var(--accent);">4.7</div>
+              <div style="font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;">Rating</div>
+            </div>
+          </div>
+          <div class="actions-cell">
+            <button class="btn btn-info btn-sm" style="flex:1;" data-id="3" data-action="view-trainer"><i class="fa-solid fa-eye"></i> View</button>
+            <button class="btn btn-secondary btn-sm" style="flex:1;" data-id="3" data-action="edit-trainer"><i class="fa-solid fa-pen"></i> Edit</button>
+            <button class="btn btn-danger btn-icon btn-sm" data-id="3" data-action="delete-trainer"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Trainers Table -->
+    <div class="card" id="trainersTableCard">
+      <div class="card-header">
+        <h3><i class="fa-solid fa-table-list"></i> All Trainers</h3>
+      </div>
+      <div class="card-body" style="padding:0;">
+        <div class="table-wrap">
+          <table class="data-table" id="trainersTable">
+            <thead>
+              <tr>
+                <th>Trainer ID</th>
+                <th>Name</th>
+                <th>Phone</th>
+                <th>Specialty</th>
+                <th>Assigned Members</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="trainersTableBody">
+              <tr>
+                <td style="color:var(--text-muted);font-weight:600;">#TRN-001</td>
+                <td>
+                  <div class="member-cell">
+                    <div class="mini-avatar blue">JD</div>
+                    <div>
+                      <div class="cell-name">Coach James Davis</div>
+                      <div class="cell-sub">james@ironpeak.com</div>
+                    </div>
+                  </div>
+                </td>
+                <td style="color:var(--text-secondary);">+1 555-1001</td>
+                <td style="color:var(--text-secondary);">HIIT & Strength</td>
+                <td>
+                  <div style="display:flex; align-items:center; gap:8px;">
+                    <span style="font-weight:700; color:var(--text-primary);">28</span>
+                    <div class="progress-bar-wrap" style="flex:1; max-width:80px;">
+                      <div class="progress-bar" style="width:70%;"></div>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="badge badge-active">Active</span></td>
+                <td>
+                  <div class="actions-cell">
+                    <button class="btn btn-info btn-icon btn-sm" data-id="TRN-001" data-action="view"><i class="fa-solid fa-eye"></i></button>
+                    <button class="btn btn-secondary btn-icon btn-sm" data-id="TRN-001" data-action="edit"><i class="fa-solid fa-pen"></i></button>
+                    <button class="btn btn-danger btn-icon btn-sm" data-id="TRN-001" data-action="delete"><i class="fa-solid fa-trash"></i></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td style="color:var(--text-muted);font-weight:600;">#TRN-002</td>
+                <td>
+                  <div class="member-cell">
+                    <div class="mini-avatar green">SL</div>
+                    <div>
+                      <div class="cell-name">Sarah Lee</div>
+                      <div class="cell-sub">sarah@ironpeak.com</div>
+                    </div>
+                  </div>
+                </td>
+                <td style="color:var(--text-secondary);">+1 555-1002</td>
+                <td style="color:var(--text-secondary);">Yoga & Pilates</td>
+                <td>
+                  <div style="display:flex; align-items:center; gap:8px;">
+                    <span style="font-weight:700; color:var(--text-primary);">22</span>
+                    <div class="progress-bar-wrap" style="flex:1; max-width:80px;">
+                      <div class="progress-bar" style="width:55%;"></div>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="badge badge-active">Active</span></td>
+                <td>
+                  <div class="actions-cell">
+                    <button class="btn btn-info btn-icon btn-sm" data-id="TRN-002" data-action="view"><i class="fa-solid fa-eye"></i></button>
+                    <button class="btn btn-secondary btn-icon btn-sm" data-id="TRN-002" data-action="edit"><i class="fa-solid fa-pen"></i></button>
+                    <button class="btn btn-danger btn-icon btn-sm" data-id="TRN-002" data-action="delete"><i class="fa-solid fa-trash"></i></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td style="color:var(--text-muted);font-weight:600;">#TRN-003</td>
+                <td>
+                  <div class="member-cell">
+                    <div class="mini-avatar orange">MT</div>
+                    <div>
+                      <div class="cell-name">Mike Torres</div>
+                      <div class="cell-sub">mike@ironpeak.com</div>
+                    </div>
+                  </div>
+                </td>
+                <td style="color:var(--text-secondary);">+1 555-1003</td>
+                <td style="color:var(--text-secondary);">Powerlifting & CrossFit</td>
+                <td>
+                  <div style="display:flex; align-items:center; gap:8px;">
+                    <span style="font-weight:700; color:var(--text-primary);">18</span>
+                    <div class="progress-bar-wrap" style="flex:1; max-width:80px;">
+                      <div class="progress-bar" style="width:45%;"></div>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="badge badge-active">Active</span></td>
+                <td>
+                  <div class="actions-cell">
+                    <button class="btn btn-info btn-icon btn-sm" data-id="TRN-003" data-action="view"><i class="fa-solid fa-eye"></i></button>
+                    <button class="btn btn-secondary btn-icon btn-sm" data-id="TRN-003" data-action="edit"><i class="fa-solid fa-pen"></i></button>
+                    <button class="btn btn-danger btn-icon btn-sm" data-id="TRN-003" data-action="delete"><i class="fa-solid fa-trash"></i></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td style="color:var(--text-muted);font-weight:600;">#TRN-004</td>
+                <td>
+                  <div class="member-cell">
+                    <div class="mini-avatar purple">PK</div>
+                    <div>
+                      <div class="cell-name">Priya Kumar</div>
+                      <div class="cell-sub">priya@ironpeak.com</div>
+                    </div>
+                  </div>
+                </td>
+                <td style="color:var(--text-secondary);">+1 555-1004</td>
+                <td style="color:var(--text-secondary);">Cardio & Cycling</td>
+                <td>
+                  <div style="display:flex; align-items:center; gap:8px;">
+                    <span style="font-weight:700; color:var(--text-primary);">15</span>
+                    <div class="progress-bar-wrap" style="flex:1; max-width:80px;">
+                      <div class="progress-bar" style="width:38%;"></div>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="badge badge-active">Active</span></td>
+                <td>
+                  <div class="actions-cell">
+                    <button class="btn btn-info btn-icon btn-sm" data-id="TRN-004" data-action="view"><i class="fa-solid fa-eye"></i></button>
+                    <button class="btn btn-secondary btn-icon btn-sm" data-id="TRN-004" data-action="edit"><i class="fa-solid fa-pen"></i></button>
+                    <button class="btn btn-danger btn-icon btn-sm" data-id="TRN-004" data-action="delete"><i class="fa-solid fa-trash"></i></button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ADD TRAINER MODAL -->
+  <div class="modal-overlay" id="addTrainerModal" style="display:none;">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Add New Trainer</h3>
+        <div class="modal-close" id="closeAddTrainerModal"><i class="fa-solid fa-xmark"></i></div>
+      </div>
+      <div class="modal-body">
+        <form id="addTrainerForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" id="newTrainerName" name="name" class="form-control" placeholder="Full name" required />
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" id="newTrainerEmail" name="email" class="form-control" placeholder="email@ironpeak.com" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Phone</label>
+              <input type="tel" id="newTrainerPhone" name="phone" class="form-control" placeholder="+1 555-0000" />
+            </div>
+            <div class="form-group">
+              <label>Specialty</label>
+              <input type="text" id="newTrainerSpecialty" name="specialty" class="form-control" placeholder="e.g. HIIT & Strength" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Certification</label>
+              <input type="text" id="newTrainerCert" name="certification" class="form-control" placeholder="e.g. NASM-CPT" />
+            </div>
+            <div class="form-group">
+              <label>Hire Date</label>
+              <input type="date" id="newTrainerDate" name="hire_date" class="form-control" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Bio</label>
+            <textarea id="newTrainerBio" name="bio" class="form-control" rows="3" placeholder="Brief trainer bio…" style="resize:vertical;"></textarea>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="cancelAddTrainerBtn">Cancel</button>
+        <button class="btn btn-primary" id="saveTrainerBtn"><i class="fa-solid fa-floppy-disk"></i> Save Trainer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD MEMBER TO TRAINER MODAL -->
+<div class="modal-overlay" id="assignMemberModal" style="display:none;">
+
+  <div class="modal">
+
+    <div class="modal-header">
+      <h3>Add Member To Trainer</h3>
+
+      <div class="modal-close" id="closeAssignMemberModal">
+        <i class="fa-solid fa-xmark"></i>
+      </div>
+    </div>
+
+    <div class="modal-body">
+
+      <form id="assignMemberForm">
+
+        <div class="form-group">
+          <label>Full Name</label>
+
+          <input
+            type="text"
+            id="assignMemberName"
+            class="form-control"
+            placeholder="Member full name"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Email</label>
+
+          <input
+            type="email"
+            id="assignMemberEmail"
+            class="form-control"
+            placeholder="member@email.com"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Phone</label>
+
+          <input
+            type="text"
+            id="assignMemberPhone"
+            class="form-control"
+            placeholder="+1 555 0000"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Membership Plan</label>
+
+          <select id="assignMemberPlan" class="form-select">
+            <option value="">Select Plan</option>
+            <option value="Monthly">Monthly</option>
+            <option value="Annual">Annual</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Assign Trainer</label>
+
+          <select id="assignTrainerSelect" class="form-select">
+          </select>
+        </div>
+
+      </form>
+
+    </div>
+
+    <div class="modal-footer">
+
+      <button class="btn btn-secondary" id="cancelAssignMemberBtn">
+        Cancel
+      </button>
+
+      <button class="btn btn-primary" id="saveAssignedMemberBtn">
+        <i class="fa-solid fa-floppy-disk"></i>
+        Save Member
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+  <script src="trainers.js"></script>
+</body>
+</html>

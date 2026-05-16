@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>Member Payments — IRONPEAK Gym</title>
+
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+
+<body class="dashboard-body">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <div class="sidebar-brand">
+      <div class="brand-icon">
+        <i class="fa-solid fa-dumbbell"></i>
+      </div>
+
+      <div>
+        <div class="brand-text">IRON<span>PEAK</span></div>
+        <div class="brand-sub">Member Panel</div>
+      </div>
+    </div>
+
+    <div class="sidebar-user">
+
+      <div class="user-avatar">MB</div>
+
+      <div class="user-info">
+        <div class="user-name">Member</div>
+        <div class="user-role">Gym Member</div>
+      </div>
+
+    </div>
+
+    <!-- NAVIGATION -->
+    <nav class="sidebar-nav">
+
+      <div class="nav-section-label">Main</div>
+
+      <a href="memberdashboard.html" class="nav-item">
+        <i class="fa-solid fa-gauge-high"></i>
+        Dashboard
+      </a>
+
+      <a href="member-profile.html" class="nav-item">
+        <i class="fa-solid fa-user"></i>
+        My Profile
+      </a>
+
+      <a href="memberclasses.html" class="nav-item">
+        <i class="fa-solid fa-calendar-days"></i>
+        Book Classes
+      </a>
+
+      <a href="member-payments.html" class="nav-item active">
+        <i class="fa-solid fa-credit-card"></i>
+        Payments
+      </a>
+
+      <a href="attendance.html" class="nav-item">
+        <i class="fa-solid fa-clipboard-check"></i>
+        Attendance
+      </a>
+
+    </nav>
+
+    <!-- LOGOUT -->
+    <div class="nav-logout">
+      <a href="index.html" class="nav-item">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        Logout
+      </a>
+    </div>
+
+  </aside>
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+
+    <div class="topbar-left">
+
+      <div class="topbar-title">Payments</div>
+
+      <div class="topbar-breadcrumb">
+        <span>Home</span>
+        <span class="bc-sep">/</span>
+        <span class="bc-current">Payments</span>
+      </div>
+
+    </div>
+
+    <div class="topbar-right">
+
+      <div class="topbar-btn">
+        <i class="fa-solid fa-bell"></i>
+      </div>
+
+      <div class="topbar-avatar">MB</div>
+
+    </div>
+
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+
+      <div class="page-header-left">
+        <h1>Membership Payment</h1>
+        <p>Pay for your gym membership plan.</p>
+      </div>
+
+    </div>
+
+    <!-- PAYMENT FORM -->
+    <div class="card">
+
+      <div class="card-header">
+        <h3>
+          <i class="fa-solid fa-credit-card"></i>
+          Make Payment
+        </h3>
+      </div>
+
+      <div class="card-body">
+
+        <form id="paymentForm">
+
+          <!-- FULL NAME -->
+          <div class="form-group" style="margin-bottom:20px;">
+
+            <label>Full Name</label>
+
+            <input
+              type="text"
+              id="memberName"
+              class="form-control"
+              placeholder="Enter your name"
+            />
+
+          </div>
+
+          <!-- MEMBERSHIP PLAN -->
+          <div class="form-group" style="margin-bottom:20px;">
+
+            <label>Select Plan</label>
+
+            <select id="membershipPlan" class="form-control">
+
+              <option value="">Choose Plan</option>
+
+              <option value="Monthly">Monthly - $50</option>
+
+              <option value="Annual">Annual - $500</option>
+
+            </select>
+
+          </div>
+
+          <!-- PAYMENT METHOD -->
+          <div class="form-group" style="margin-bottom:20px;">
+
+            <label>Payment Method</label>
+
+            <select id="paymentMethod" class="form-control">
+
+              <option value="">Choose Method</option>
+
+              <option value="Cash">Cash</option>
+
+              <option value="Transfer">Transfer</option>
+
+              <option value="POS">POS</option>
+
+            </select>
+
+          </div>
+
+          <!-- BUTTON -->
+          <button type="submit" class="btn btn-primary btn-lg">
+
+            <i class="fa-solid fa-money-bill-wave"></i>
+            Pay Now
+
+          </button>
+
+        </form>
+
+      </div>
+
+    </div>
+
+    <!-- PAYMENT HISTORY -->
+    <div class="card" style="margin-top:24px;">
+
+      <div class="card-header">
+        <h3>
+          <i class="fa-solid fa-clock-rotate-left"></i>
+          Payment History
+        </h3>
+      </div>
+
+      <div class="card-body">
+
+        <table class="data-table">
+
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Plan</th>
+              <th>Method</th>
+              <th>Amount</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+
+          <tbody id="paymentTableBody">
+
+            <tr>
+              <td>John Doe</td>
+              <td>Monthly</td>
+              <td>Transfer</td>
+              <td>$50</td>
+              <td>May 17, 2026</td>
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <script src="member-payments.js"></script>
+
+</body>
+</html>

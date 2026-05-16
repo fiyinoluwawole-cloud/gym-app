@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Member Dashboard — IRONPEAK Gym</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --font-display:'Bebas Neue', sans-serif;
+      --font-body:'DM Sans', sans-serif;
+    }
+    body { -webkit-font-smoothing:antialiased; }
+
+    /* Member-specific: green accent theme */
+    .member-sidebar .user-role { color: var(--accent-green) !important; }
+
+    /* Welcome hero banner */
+    .member-welcome {
+      background: linear-gradient(135deg, rgba(46,204,113,0.1) 0%, rgba(61,142,248,0.06) 100%);
+      border: 1px solid rgba(46,204,113,0.2);
+      border-radius: var(--radius-lg);
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+    .member-welcome::before {
+      content:''; position:absolute; top:-60px; right:-40px;
+      width:220px; height:220px;
+      background:radial-gradient(circle, rgba(46,204,113,0.07), transparent 70%);
+      pointer-events:none;
+    }
+    .member-welcome::after {
+      content:''; position:absolute; bottom:-40px; left:25%;
+      width:180px; height:180px;
+      background:radial-gradient(circle, rgba(61,142,248,0.05), transparent 70%);
+      pointer-events:none;
+    }
+    .member-avatar-lg {
+      width:70px; height:70px; border-radius:18px;
+      background:linear-gradient(135deg,var(--accent-green),#27ae60);
+      display:flex; align-items:center; justify-content:center;
+      font-family:var(--font-display); font-size:28px; color:#fff;
+      flex-shrink:0; box-shadow:0 6px 20px rgba(46,204,113,0.3);
+      position:relative; z-index:1;
+    }
+    .member-welcome-text { position:relative; z-index:1; }
+    .member-welcome-text h2 {
+      font-family:var(--font-display); font-size:26px; letter-spacing:2px;
+      color:var(--text-primary); line-height:1.1;
+    }
+    .member-welcome-text p { color:var(--text-secondary); font-size:13.5px; margin-top:4px; }
+    .member-welcome-text p strong { color:var(--accent-green); }
+    .member-welcome-right {
+      margin-left:auto; text-align:right; flex-shrink:0; position:relative; z-index:1;
+    }
+    .member-id-badge {
+      display:inline-flex; align-items:center; gap:6px;
+      background:rgba(46,204,113,0.1); border:1px solid rgba(46,204,113,0.25);
+      color:var(--accent-green); font-size:12px; font-weight:700;
+      padding:4px 12px; border-radius:20px; letter-spacing:1px;
+    }
+
+    /* Membership plan card */
+    .plan-card-big {
+      background:var(--bg-card);
+      border:1px solid var(--border);
+      border-radius:var(--radius-lg);
+      padding:24px;
+      position:relative;
+      overflow:hidden;
+    }
+    .plan-card-big::before {
+      content:''; position:absolute; top:0; left:0; right:0; height:3px;
+      background:linear-gradient(90deg,var(--accent-green),#27ae60);
+    }
+    .plan-card-big::after {
+      content:''; position:absolute; top:-50px; right:-50px;
+      width:160px; height:160px;
+      background:radial-gradient(circle,rgba(46,204,113,0.05),transparent 70%);
+      pointer-events:none;
+    }
+    .plan-type-label {
+      display:inline-flex; align-items:center; gap:6px;
+      background:rgba(46,204,113,0.1); border:1px solid rgba(46,204,113,0.25);
+      color:var(--accent-green); font-size:11px; font-weight:700;
+      padding:3px 12px; border-radius:20px; letter-spacing:1.5px;
+      text-transform:uppercase; margin-bottom:12px;
+    }
+    .plan-name-big {
+      font-family:var(--font-display); font-size:28px; letter-spacing:2px;
+      color:var(--text-primary); line-height:1;
+    }
+    .plan-price-big {
+      font-family:var(--font-display); font-size:44px; letter-spacing:2px;
+      color:var(--accent-green); line-height:1; margin:8px 0;
+    }
+    .plan-price-big span { font-size:16px; color:var(--text-muted); }
+    .expiry-bar-wrap { margin-top:14px; }
+    .expiry-label {
+      display:flex; justify-content:space-between;
+      font-size:12px; color:var(--text-muted); margin-bottom:5px;
+    }
+    .expiry-label strong { color:var(--text-primary); }
+
+    /* Days remaining ring */
+    .days-ring-wrap {
+      position:relative; width:90px; height:90px; flex-shrink:0;
+    }
+    .days-ring-wrap svg { width:100%; height:100%; transform:rotate(-90deg); }
+    .days-ring-wrap .ring-bg { fill:none; stroke:var(--border); stroke-width:6; }
+    .days-ring-wrap .ring-fill { fill:none; stroke:var(--accent-green); stroke-width:6; stroke-linecap:round; transition:stroke-dashoffset 0.5s; }
+    .days-ring-center {
+      position:absolute; inset:0;
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+    }
+    .days-num { font-family:var(--font-display); font-size:22px; letter-spacing:1px; color:var(--text-primary); line-height:1; }
+    .days-lbl { font-size:9px; color:var(--text-muted); text-transform:uppercase; letter-spacing:1px; }
+
+    /* Book class cards */
+    .class-book-grid { display:flex; flex-direction:column; gap:10px; }
+    .class-book-card {
+      background:var(--bg-secondary); border:1px solid var(--border);
+      border-radius:var(--radius); padding:14px 16px;
+      display:flex; align-items:center; gap:14px;
+      transition:border-color 0.2s;
+    }
+    .class-book-card:hover { border-color:var(--accent-green); }
+    .class-time-pill {
+      background:rgba(46,204,113,0.1); border:1px solid rgba(46,204,113,0.25);
+      border-radius:var(--radius); padding:8px 12px;
+      text-align:center; min-width:64px; flex-shrink:0;
+    }
+    .class-time-pill .ct { font-family:var(--font-display); font-size:16px; letter-spacing:1px; color:var(--accent-green); line-height:1; }
+    .class-time-pill .ca { font-size:9px; color:var(--text-muted); text-transform:uppercase; letter-spacing:1px; }
+    .class-book-info { flex:1; }
+    .class-book-name { font-weight:700; font-size:14px; color:var(--text-primary); }
+    .class-book-meta { display:flex; gap:10px; margin-top:3px; }
+    .cbm { display:flex; align-items:center; gap:4px; font-size:11px; color:var(--text-muted); }
+    .cbm i { font-size:10px; color:var(--accent-green); }
+
+    /* Attendance calendar-style heatmap */
+    .att-heatmap { display:grid; grid-template-columns:repeat(7,1fr); gap:5px; }
+    .att-cell {
+      aspect-ratio:1; border-radius:4px;
+      display:flex; align-items:center; justify-content:center;
+      font-size:10px; font-weight:700;
+    }
+    .att-cell.present { background:rgba(46,204,113,0.25); color:var(--accent-green); }
+    .att-cell.absent  { background:rgba(232,64,87,0.12);  color:var(--accent-red); }
+    .att-cell.empty   { background:var(--bg-secondary); color:var(--text-muted); }
+    .att-cell.today   { background:rgba(46,204,113,0.4); color:var(--accent-green); border:1px solid var(--accent-green); }
+    .att-day-labels { display:grid; grid-template-columns:repeat(7,1fr); gap:5px; margin-bottom:6px; }
+    .att-day-lbl { text-align:center; font-size:9px; color:var(--text-muted); text-transform:uppercase; letter-spacing:1px; }
+
+    /* Profile info card */
+    .profile-section { display:flex; flex-direction:column; gap:14px; }
+    .profile-info-card {
+      background:var(--bg-card); border:1px solid var(--border);
+      border-radius:var(--radius-lg); overflow:hidden;
+    }
+    .profile-cover-member {
+      height:60px;
+      background:linear-gradient(135deg,rgba(46,204,113,0.22),rgba(61,142,248,0.14));
+    }
+    .profile-card-inner { padding:0 20px 20px; }
+    .member-big-avatar {
+      width:62px; height:62px; border-radius:16px;
+      background:linear-gradient(135deg,var(--accent-green),#27ae60);
+      display:flex; align-items:center; justify-content:center;
+      font-family:var(--font-display); font-size:24px; color:#fff;
+      margin-top:-31px; margin-bottom:10px;
+      border:3px solid var(--bg-card);
+      box-shadow:0 4px 14px rgba(0,0,0,0.3);
+    }
+    .member-profile-name {
+      font-family:var(--font-display); font-size:20px; letter-spacing:2px;
+      color:var(--text-primary); line-height:1.1;
+    }
+    .member-profile-id { font-size:11px; color:var(--text-muted); margin-top:2px; }
+    .prow { display:flex; align-items:center; gap:10px; font-size:13px; color:var(--text-secondary); margin-bottom:9px; }
+    .prow i { width:15px; color:var(--accent-green); font-size:11px; text-align:center; }
+    .profile-divider { border:none; border-top:1px solid var(--border); margin:13px 0; }
+    .member-stat-pills {
+      display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:12px;
+    }
+    .ms-pill { background:var(--bg-secondary); border-radius:var(--radius); padding:10px 8px; text-align:center; }
+    .ms-val { font-family:var(--font-display); font-size:20px; letter-spacing:1px; color:var(--text-primary); line-height:1; }
+    .ms-lbl { font-size:10px; color:var(--text-muted); text-transform:uppercase; letter-spacing:1px; margin-top:2px; }
+  </style>
+</head>
+<body class="dashboard-body">
+
+<!-- ═══════════ SIDEBAR ═══════════ -->
+<aside class="sidebar member-sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon"><i class="fa-solid fa-dumbbell"></i></div>
+    <div>
+      <div class="brand-text">IRON<span>PEAK</span></div>
+      <div class="brand-sub">Member Portal</div>
+    </div>
+  </div>
+
+  <div class="sidebar-user">
+    <div class="user-avatar" style="background:linear-gradient(135deg,var(--accent-green),#27ae60);">AJ</div>
+    <div class="user-info">
+      <div class="user-name">Alex Johnson</div>
+      <div class="user-role" style="color:var(--accent-green);">Member</div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">My Portal</div>
+    <a href="member-dashboard.html" class="nav-item active" id="nav-m-dash">
+      <i class="fa-solid fa-gauge-high"></i> Dashboard
+    </a>
+    <a href="member-profile.html" class="nav-item" id="nav-m-profile">
+      <i class="fa-solid fa-user"></i> My Profile
+    </a>
+
+    <div class="nav-section-label">Activity</div>
+    <a href="member-classes.html" class="nav-item" id="nav-m-book">
+      <i class="fa-solid fa-calendar-plus"></i> Book a Class
+    </a>
+    <a href="attendance.html" class="nav-item" id="nav-m-att">
+      <i class="fa-solid fa-clipboard-check"></i> My Attendance
+    </a>
+    <a href="member-payments.html" class="nav-item" id="nav-m-pay">
+      <i class="fa-solid fa-receipt"></i> Payment History
+    </a>
+    <div class="nav-section-label">Support</div>
+    <a href="trainers.html" class="nav-item" id="nav-m-trainer">
+      <i class="fa-solid fa-person-running"></i> My Trainer
+    </a>
+    <a href="#help" class="nav-item" id="nav-m-help">
+      <i class="fa-solid fa-circle-question"></i> Help & Support
+    </a>
+  </nav>
+
+  <div class="nav-logout">
+    <a href="index.html" class="nav-item" id="nav-m-logout">
+      <i class="fa-solid fa-right-from-bracket"></i> Logout
+    </a>
+  </div>
+</aside>
+
+<!-- ═══════════ TOPBAR ═══════════ -->
+<header class="topbar" id="topbar">
+  <div class="topbar-left">
+    <div class="topbar-title" style="font-family:'Bebas Neue',sans-serif;letter-spacing:2px;">Member Dashboard</div>
+    <div class="topbar-breadcrumb">
+      <span>Portal</span><span class="bc-sep">/</span><span class="bc-current">Overview</span>
+    </div>
+  </div>
+  <div class="topbar-search">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <input type="text" id="memberSearch" placeholder="Search classes, payments…"/>
+  </div>
+  <div class="topbar-right">
+    <div class="topbar-btn" id="memberBellBtn">
+      <i class="fa-solid fa-bell"></i><span class="badge-dot"></span>
+    </div>
+    <div class="topbar-avatar" id="memberAvatarBtn" style="background:linear-gradient(135deg,var(--accent-green),#27ae60);">AJ</div>
+  </div>
+</header>
+
+<!-- ═══════════ MAIN ═══════════ -->
+<main class="main-content" id="mainContent">
+
+  <!-- Welcome Banner -->
+  <div class="member-welcome" id="memberWelcome">
+    <div class="member-avatar-lg">AJ</div>
+    <div class="member-welcome-text">
+      <h2>WELCOME BACK, ALEX! 🏋️</h2>
+      <p>Your <strong>Annual Plan</strong> is active. You have <strong>270 days</strong> remaining. Keep pushing!</p>
+    </div>
+    <div class="member-welcome-right">
+      <div style="margin-bottom:8px;">
+        <div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:4px;">Member ID</div>
+        <span class="member-id-badge"><i class="fa-solid fa-id-card"></i> #MBR-001</span>
+      </div>
+      <div style="font-size:11px;color:var(--text-muted);text-align:right;" id="memberDate">Tue, Jul 15, 2025</div>
+    </div>
+  </div>
+
+  <!-- Stats Row -->
+  <div class="stats-grid" id="memberStats" style="grid-template-columns:repeat(5,1fr);margin-bottom:24px;">
+    <div class="stat-card accent-green" id="statDaysLeft">
+      <div class="stat-card-top"><div class="stat-icon green"><i class="fa-solid fa-calendar-check"></i></div></div>
+      <div class="stat-value" style="color:var(--accent-green);">270</div>
+      <div class="stat-label">Days Remaining</div>
+    </div>
+    <div class="stat-card accent-orange" id="statTotalVisits">
+      <div class="stat-card-top">
+        <div class="stat-icon orange"><i class="fa-solid fa-person-walking-arrow-right"></i></div>
+        <span class="stat-change up"><i class="fa-solid fa-arrow-up"></i> 12%</span>
+      </div>
+      <div class="stat-value">84</div>
+      <div class="stat-label">Total Visits</div>
+    </div>
+    <div class="stat-card accent-blue" id="statClassesBooked">
+      <div class="stat-card-top"><div class="stat-icon blue"><i class="fa-solid fa-calendar-day"></i></div></div>
+      <div class="stat-value">12</div>
+      <div class="stat-label">Classes Booked</div>
+    </div>
+    <div class="stat-card accent-purple" id="statStreak">
+      <div class="stat-card-top"><div class="stat-icon purple"><i class="fa-solid fa-fire"></i></div></div>
+      <div class="stat-value">7</div>
+      <div class="stat-label">Day Streak 🔥</div>
+    </div>
+    <div class="stat-card" id="statAttRate" style="border-color:rgba(46,204,113,0.3);">
+      <div class="stat-card-top"><div class="stat-icon green"><i class="fa-solid fa-percent"></i></div></div>
+      <div class="stat-value" style="color:var(--accent-green);">78%</div>
+      <div class="stat-label">Attendance Rate</div>
+    </div>
+  </div>
+
+
+  <!-- Row 1: Membership Card + Book Class + Profile -->
+  <div class="grid-3" style="margin-bottom:24px;align-items:start;">
+
+    <!-- Membership Plan Card -->
+    <div class="plan-card-big" id="membershipCard">
+      <div class="plan-type-label"><i class="fa-solid fa-crown"></i> Annual Plan</div>
+      <div class="plan-name-big">PREMIUM MEMBER</div>
+      <div class="plan-price-big">$499<span>/year</span></div>
+
+      <div style="display:flex;align-items:center;gap:16px;margin:14px 0;">
+        <!-- Days ring -->
+        <div class="days-ring-wrap">
+          <svg viewBox="0 0 42 42">
+            <circle class="ring-bg" cx="21" cy="21" r="17"/>
+            <!-- 270/365 = 74% → stroke-dasharray: 74 26 on a ~107 circumference circle -->
+            <circle class="ring-fill" cx="21" cy="21" r="17"
+              stroke-dasharray="74 26" stroke-dashoffset="0"/>
+          </svg>
+          <div class="days-ring-center">
+            <div class="days-num">270</div>
+            <div class="days-lbl">Days Left</div>
+          </div>
+        </div>
+
+        <div style="flex:1;">
+          <div style="font-size:12px;color:var(--text-muted);margin-bottom:3px;">Membership Status</div>
+          <span class="badge badge-active" style="margin-bottom:8px;">Active</span>
+          <div style="font-size:12px;color:var(--text-muted);margin-bottom:3px;">Expiry Date</div>
+          <div style="font-weight:700;color:var(--text-primary);font-size:14px;" id="memberExpiry">Jul 10, 2026</div>
+        </div>
+      </div>
+
+      <div class="expiry-bar-wrap">
+        <div class="expiry-label">
+          <span>Plan Used: <strong>95 / 365 days</strong></span>
+          <span style="color:var(--accent-green);">26%</span>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" style="width:26%;background:linear-gradient(90deg,var(--accent-green),#27ae60);"></div>
+        </div>
+      </div>
+
+      <div style="margin-top:6px;">
+        <div class="expiry-label">
+          <span>Start: Jul 10, 2025</span>
+          <span>End: Jul 10, 2026</span>
+        </div>
+      </div>
+
+      <button class="btn btn-success btn-full" id="renewPlanBtn" style="margin-top:16px;">
+        <i class="fa-solid fa-rotate"></i> Renew Membership
+      </button>
+    </div>
+
+    <!-- Book a Class -->
+    <div class="card" id="bookClassCard">
+      <div class="card-header">
+        <h3><i class="fa-solid fa-calendar-plus"></i> Book a Class</h3>
+        <span style="font-size:12px;color:var(--text-muted);">Today's schedule</span>
+      </div>
+      <div class="card-body">
+        <div class="class-book-grid" id="classBookGrid">
+
+          <div class="class-book-card" id="book-CLS-001" data-class-id="CLS-001">
+            <div class="class-time-pill">
+              <div class="ct">6:00</div><div class="ca">AM</div>
+            </div>
+            <div class="class-book-info">
+              <div class="class-book-name">Morning HIIT Blast</div>
+              <div class="class-book-meta">
+                <span class="cbm"><i class="fa-solid fa-person-running"></i> Coach James</span>
+                <span class="cbm"><i class="fa-solid fa-users"></i> 18/25</span>
+              </div>
+            </div>
+            <span class="badge badge-active">Live</span>
+          </div>
+
+          <div class="class-book-card" id="book-CLS-002" data-class-id="CLS-002">
+            <div class="class-time-pill">
+              <div class="ct">10:00</div><div class="ca">AM</div>
+            </div>
+            <div class="class-book-info">
+              <div class="class-book-name">Yoga & Flexibility</div>
+              <div class="class-book-meta">
+                <span class="cbm"><i class="fa-solid fa-person-running"></i> Sarah Lee</span>
+                <span class="cbm"><i class="fa-solid fa-users"></i> 12/20</span>
+              </div>
+            </div>
+            <button class="btn btn-success btn-sm" data-class-id="CLS-002" data-action="book-class">Book</button>
+          </div>
+
+          <div class="class-book-card" id="book-CLS-003" data-class-id="CLS-003">
+            <div class="class-time-pill">
+              <div class="ct">12:00</div><div class="ca">PM</div>
+            </div>
+            <div class="class-book-info">
+              <div class="class-book-name">Lunch Strength</div>
+              <div class="class-book-meta">
+                <span class="cbm"><i class="fa-solid fa-person-running"></i> Coach James</span>
+                <span class="cbm"><i class="fa-solid fa-users"></i> 10/15</span>
+              </div>
+            </div>
+            <button class="btn btn-success btn-sm" data-class-id="CLS-003" data-action="book-class">Book</button>
+          </div>
+
+          <div class="class-book-card" id="book-CLS-004" data-class-id="CLS-004">
+            <div class="class-time-pill">
+              <div class="ct">5:30</div><div class="ca">PM</div>
+            </div>
+            <div class="class-book-info">
+              <div class="class-book-name">Power Lifting</div>
+              <div class="class-book-meta">
+                <span class="cbm"><i class="fa-solid fa-person-running"></i> Mike Torres</span>
+                <span class="cbm"><i class="fa-solid fa-users"></i> 8/15</span>
+              </div>
+            </div>
+            <button class="btn btn-success btn-sm" data-class-id="CLS-004" data-action="book-class">Book</button>
+          </div>
+
+          <div class="class-book-card" id="book-CLS-005" data-class-id="CLS-005">
+            <div class="class-time-pill">
+              <div class="ct">6:00</div><div class="ca">PM</div>
+            </div>
+            <div class="class-book-info">
+              <div class="class-book-name">Evening Conditioning</div>
+              <div class="class-book-meta">
+                <span class="cbm"><i class="fa-solid fa-person-running"></i> Coach James</span>
+                <span class="cbm"><i class="fa-solid fa-users"></i> 22/25</span>
+              </div>
+            </div>
+            <button class="btn btn-secondary btn-sm" disabled style="opacity:0.5;cursor:not-allowed;">Full</button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Profile Section -->
+    <div class="profile-section" id="memberProfileSection">
+      <div class="profile-info-card">
+        <div class="profile-cover-member"></div>
+        <div class="profile-card-inner">
+          <div class="member-big-avatar">AJ</div>
+          <div class="member-profile-name">ALEX JOHNSON</div>
+          <div class="member-profile-id">#MBR-001 · Annual Member</div>
+
+          <hr class="profile-divider"/>
+
+          <div class="prow" id="mEmail"><i class="fa-solid fa-envelope"></i> alex@email.com</div>
+          <div class="prow" id="mPhone"><i class="fa-solid fa-phone"></i> +1 555-0101</div>
+          <div class="prow" id="mDob"><i class="fa-solid fa-cake-candles"></i> March 14, 1995</div>
+          <div class="prow" id="mTrainer"><i class="fa-solid fa-person-running"></i> Coach James Davis</div>
+          <div class="prow" id="mJoined"><i class="fa-solid fa-calendar-check"></i> Joined Jul 10, 2025</div>
+
+          <div class="member-stat-pills">
+            <div class="ms-pill"><div class="ms-val">84</div><div class="ms-lbl">Visits</div></div>
+            <div class="ms-pill"><div class="ms-val" style="color:var(--accent-green);">78%</div><div class="ms-lbl">Att. Rate</div></div>
+            <div class="ms-pill"><div class="ms-val" style="color:var(--accent);">7</div><div class="ms-lbl">Streak</div></div>
+          </div>
+
+          <button class="btn btn-secondary btn-full" id="editMemberProfileBtn" style="margin-top:14px;">
+            <i class="fa-solid fa-pen"></i> Edit Profile
+          </button>
+        </div>
+      </div>
+
+      <!-- My Trainer card -->
+      <div class="card" id="myTrainerCard">
+        <div class="card-header">
+          <h3><i class="fa-solid fa-person-running"></i> My Trainer</h3>
+        </div>
+        <div class="card-body">
+          <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;">
+            <div class="mini-avatar blue" style="width:48px;height:48px;border-radius:12px;font-size:17px;">JD</div>
+            <div>
+              <div style="font-weight:700;font-size:15px;color:var(--text-primary);">Coach James Davis</div>
+              <div style="font-size:12px;color:var(--accent-blue);font-weight:600;">HIIT & Strength Trainer</div>
+            </div>
+            <div style="margin-left:auto;">
+              <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--accent);">4.9</div>
+              <div style="display:flex;gap:2px;">
+                <i class="fa-solid fa-star" style="color:var(--accent);font-size:10px;"></i>
+                <i class="fa-solid fa-star" style="color:var(--accent);font-size:10px;"></i>
+                <i class="fa-solid fa-star" style="color:var(--accent);font-size:10px;"></i>
+                <i class="fa-solid fa-star" style="color:var(--accent);font-size:10px;"></i>
+                <i class="fa-solid fa-star" style="color:var(--accent);font-size:10px;"></i>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;padding-top:10px;border-top:1px solid var(--border);">
+            <i class="fa-solid fa-phone" style="font-size:11px;color:var(--text-muted);"></i>
+            <span style="font-size:12px;color:var(--text-secondary);">+1 555-1001</span>
+            <button class="btn btn-info btn-sm" style="margin-left:auto;" id="contactTrainerBtn">
+              <i class="fa-solid fa-message"></i> Message
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end row 1 -->
+
+
+  <!-- Row 2: Attendance History + Payment History -->
+  <div class="grid-2" style="margin-bottom:24px;align-items:start;">
+
+    <!-- Attendance History -->
+    <div class="card" id="attendanceCard">
+      <div class="card-header">
+        <h3><i class="fa-solid fa-clipboard-check"></i> My Attendance</h3>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <select class="form-select" id="attMonthFilter" style="width:auto;padding:7px 32px 7px 12px;font-size:12px;">
+            <option value="jul">July 2025</option>
+            <option value="jun">June 2025</option>
+            <option value="may">May 2025</option>
+          </select>
+        </div>
+      </div>
+      <div class="card-body">
+        <!-- Heatmap -->
+        <div style="margin-bottom:18px;">
+          <div class="att-day-labels">
+            <div class="att-day-lbl">Mon</div>
+            <div class="att-day-lbl">Tue</div>
+            <div class="att-day-lbl">Wed</div>
+            <div class="att-day-lbl">Thu</div>
+            <div class="att-day-lbl">Fri</div>
+            <div class="att-day-lbl">Sat</div>
+            <div class="att-day-lbl">Sun</div>
+          </div>
+          <div class="att-heatmap" id="attHeatmap">
+            <!-- Week 1 -->
+            <div class="att-cell present">1</div>
+            <div class="att-cell present">2</div>
+            <div class="att-cell absent">3</div>
+            <div class="att-cell present">4</div>
+            <div class="att-cell present">5</div>
+            <div class="att-cell absent">6</div>
+            <div class="att-cell empty">7</div>
+            <!-- Week 2 -->
+            <div class="att-cell present">8</div>
+            <div class="att-cell present">9</div>
+            <div class="att-cell present">10</div>
+            <div class="att-cell present">11</div>
+            <div class="att-cell absent">12</div>
+            <div class="att-cell present">13</div>
+            <div class="att-cell empty">14</div>
+            <!-- Week 3 -->
+            <div class="att-cell today">15</div>
+            <div class="att-cell empty">16</div>
+            <div class="att-cell empty">17</div>
+            <div class="att-cell empty">18</div>
+            <div class="att-cell empty">19</div>
+            <div class="att-cell empty">20</div>
+            <div class="att-cell empty">21</div>
+            <!-- Week 4 -->
+            <div class="att-cell empty">22</div>
+            <div class="att-cell empty">23</div>
+            <div class="att-cell empty">24</div>
+            <div class="att-cell empty">25</div>
+            <div class="att-cell empty">26</div>
+            <div class="att-cell empty">27</div>
+            <div class="att-cell empty">28</div>
+            <!-- Week 5 partial -->
+            <div class="att-cell empty">29</div>
+            <div class="att-cell empty">30</div>
+            <div class="att-cell empty">31</div>
+            <div class="att-cell empty" style="opacity:0;"></div>
+            <div class="att-cell empty" style="opacity:0;"></div>
+            <div class="att-cell empty" style="opacity:0;"></div>
+            <div class="att-cell empty" style="opacity:0;"></div>
+          </div>
+          <!-- Legend -->
+          <div style="display:flex;gap:16px;margin-top:10px;">
+            <span style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--text-muted);">
+              <div style="width:12px;height:12px;border-radius:3px;background:rgba(46,204,113,0.25);"></div> Present
+            </span>
+            <span style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--text-muted);">
+              <div style="width:12px;height:12px;border-radius:3px;background:rgba(232,64,87,0.12);"></div> Absent
+            </span>
+            <span style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--text-muted);">
+              <div style="width:12px;height:12px;border-radius:3px;background:var(--bg-secondary);"></div> Upcoming
+            </span>
+          </div>
+        </div>
+
+        <!-- Attendance Table -->
+        <div class="table-wrap">
+          <table class="data-table" id="attTable">
+            <thead>
+              <tr>
+                <th>Date</th><th>Class / Session</th><th>Check-in Time</th><th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="attTableBody">
+              <tr>
+                <td style="color:var(--text-primary);font-weight:600;">Jul 15, 2025</td>
+                <td style="color:var(--text-secondary);">Morning HIIT Blast</td>
+                <td style="color:var(--accent-green);font-weight:600;">6:02 AM</td>
+                <td><span class="badge badge-present">Present</span></td>
+              </tr>
+              <tr>
+                <td style="color:var(--text-primary);font-weight:600;">Jul 14, 2025</td>
+                <td style="color:var(--text-secondary);">General Access</td>
+                <td style="color:var(--accent-green);font-weight:600;">7:15 AM</td>
+                <td><span class="badge badge-present">Present</span></td>
+              </tr>
+              <tr>
+                <td style="color:var(--text-primary);font-weight:600;">Jul 13, 2025</td>
+                <td style="color:var(--text-secondary);">Weekend Warrior</td>
+                <td style="color:var(--accent-green);font-weight:600;">9:05 AM</td>
+                <td><span class="badge badge-present">Present</span></td>
+              </tr>
+              <tr>
+                <td style="color:var(--text-primary);font-weight:600;">Jul 12, 2025</td>
+                <td style="color:var(--text-muted);">—</td>
+                <td style="color:var(--text-muted);">—</td>
+                <td><span class="badge badge-absent">Absent</span></td>
+              </tr>
+              <tr>
+                <td style="color:var(--text-primary);font-weight:600;">Jul 11, 2025</td>
+                <td style="color:var(--text-secondary);">Power Lifting</td>
+                <td style="color:var(--accent-green);font-weight:600;">5:35 PM</td>
+                <td><span class="badge badge-present">Present</span></td>
+              </tr>
+              <tr>
+                <td style="color:var(--text-primary);font-weight:600;">Jul 10, 2025</td>
+                <td style="color:var(--text-secondary);">Morning HIIT Blast</td>
+                <td style="color:var(--accent-green);font-weight:600;">6:00 AM</td>
+                <td><span class="badge badge-present">Present</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Payment History -->
+    <div class="card" id="paymentHistoryCard">
+      <div class="card-header">
+        <h3><i class="fa-solid fa-receipt"></i> Payment History</h3>
+        <a href="#payments" class="btn btn-secondary btn-sm">View All</a>
+      </div>
+      <div class="card-body" style="padding:0;">
+        <table class="data-table" id="memberPayTable">
+          <thead>
+            <tr>
+              <th>Txn ID</th><th>Plan</th><th>Amount</th><th>Method</th><th>Date</th><th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="memberPayBody">
+            <tr>
+              <td style="color:var(--text-muted);font-size:12px;font-weight:600;">#TXN-0162</td>
+              <td><span class="badge badge-annual">Annual</span></td>
+              <td style="font-weight:700;color:var(--accent-green);">$499.00</td>
+              <td style="color:var(--text-secondary);font-size:12px;"><i class="fa-solid fa-credit-card" style="font-size:11px;margin-right:4px;"></i>POS</td>
+              <td style="color:var(--text-secondary);">Jul 10, 2025</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            <tr>
+              <td style="color:var(--text-muted);font-size:12px;font-weight:600;">#TXN-0098</td>
+              <td><span class="badge badge-annual">Annual</span></td>
+              <td style="font-weight:700;color:var(--accent-green);">$499.00</td>
+              <td style="color:var(--text-secondary);font-size:12px;"><i class="fa-solid fa-building-columns" style="font-size:11px;margin-right:4px;"></i>Transfer</td>
+              <td style="color:var(--text-secondary);">Jul 10, 2024</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            <tr>
+              <td style="color:var(--text-muted);font-size:12px;font-weight:600;">#TXN-0041</td>
+              <td><span class="badge badge-monthly">Monthly</span></td>
+              <td style="font-weight:700;color:var(--accent-green);">$49.00</td>
+              <td style="color:var(--text-secondary);font-size:12px;"><i class="fa-solid fa-money-bill" style="font-size:11px;margin-right:4px;"></i>Cash</td>
+              <td style="color:var(--text-secondary);">Jun 10, 2024</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Summary row -->
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 22px;border-top:1px solid var(--border);background:var(--bg-secondary);">
+          <div>
+            <div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:3px;">Total Paid</div>
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:2px;color:var(--accent-green);" id="totalPaidAmount">$1,047.00</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:3px;">Next Payment</div>
+            <div style="font-weight:700;color:var(--text-primary);" id="nextPaymentDate">Jul 10, 2026</div>
+            <button class="btn btn-success btn-sm" id="payNowBtn" style="margin-top:6px;">
+              <i class="fa-solid fa-credit-card"></i> Pay Now
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end row 2 -->
+
+
+  <!-- Booked Classes Table -->
+  <div class="card" id="bookedClassesCard">
+    <div class="card-header">
+      <h3><i class="fa-solid fa-calendar-days"></i> My Booked Classes</h3>
+      <a href="#book-class" class="btn btn-success btn-sm">
+        <i class="fa-solid fa-plus"></i> Book More
+      </a>
+    </div>
+    <div class="card-body" style="padding:0;">
+      <table class="data-table" id="bookedClassesTable">
+        <thead>
+          <tr>
+            <th>Class</th><th>Trainer</th><th>Date</th><th>Time</th><th>Duration</th><th>Status</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="bookedClassesBody">
+          <tr>
+            <td><div style="font-weight:700;color:var(--text-primary);">Morning HIIT Blast</div><div style="font-size:11px;color:var(--text-muted);">HIIT</div></td>
+            <td><div class="member-cell"><div class="mini-avatar blue">JD</div><span style="color:var(--text-secondary);">Coach James</span></div></td>
+            <td style="color:var(--text-secondary);">Jul 15, 2025</td>
+            <td style="color:var(--accent);font-weight:700;">6:00 AM</td>
+            <td style="color:var(--text-secondary);">60 min</td>
+            <td><span class="badge badge-active">Live Now</span></td>
+            <td><button class="btn btn-danger btn-sm" data-id="CLS-001" data-action="cancel-booking">Cancel</button></td>
+          </tr>
+          <tr>
+            <td><div style="font-weight:700;color:var(--text-primary);">Yoga & Flexibility</div><div style="font-size:11px;color:var(--text-muted);">Yoga</div></td>
+            <td><div class="member-cell"><div class="mini-avatar green">SL</div><span style="color:var(--text-secondary);">Sarah Lee</span></div></td>
+            <td style="color:var(--text-secondary);">Jul 17, 2025</td>
+            <td style="color:var(--accent);font-weight:700;">10:00 AM</td>
+            <td style="color:var(--text-secondary);">75 min</td>
+            <td><span class="badge badge-pending">Upcoming</span></td>
+            <td><button class="btn btn-danger btn-sm" data-id="CLS-002" data-action="cancel-booking">Cancel</button></td>
+          </tr>
+          <tr>
+            <td><div style="font-weight:700;color:var(--text-primary);">Power Lifting</div><div style="font-size:11px;color:var(--text-muted);">Strength</div></td>
+            <td><div class="member-cell"><div class="mini-avatar orange">MT</div><span style="color:var(--text-secondary);">Mike Torres</span></div></td>
+            <td style="color:var(--text-secondary);">Jul 18, 2025</td>
+            <td style="color:var(--accent);font-weight:700;">5:30 PM</td>
+            <td style="color:var(--text-secondary);">90 min</td>
+            <td><span class="badge badge-pending">Upcoming</span></td>
+            <td><button class="btn btn-danger btn-sm" data-id="CLS-003" data-action="cancel-booking">Cancel</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</main>
+
+<!-- Edit Profile Modal -->
+<div class="modal-overlay" id="editMemberProfileModal" style="display:none;">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Edit My Profile</h3>
+      <div class="modal-close" id="closeEditMemberProfile"><i class="fa-solid fa-xmark"></i></div>
+    </div>
+    <div class="modal-body">
+      <form id="editMemberProfileForm" novalidate>
+        <div class="form-row">
+          <div class="form-group"><label>Full Name</label><input type="text" id="empName" name="name" class="form-control" value="Alex Johnson"/></div>
+          <div class="form-group"><label>Email</label><input type="email" id="empEmail" name="email" class="form-control" value="alex@email.com"/></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Phone</label><input type="tel" id="empPhone" name="phone" class="form-control" value="+1 555-0101"/></div>
+          <div class="form-group"><label>Date of Birth</label><input type="date" id="empDob" name="dob" class="form-control" value="1995-03-14"/></div>
+        </div>
+        <div class="form-group"><label>Emergency Contact</label><input type="text" id="empEmergency" name="emergency" class="form-control" placeholder="Name and phone number"/></div>
+        <div class="form-group"><label>Medical Notes (Optional)</label><textarea id="empMedical" name="medical" class="form-control" rows="2" style="resize:vertical;" placeholder="Any relevant medical conditions or notes…"></textarea></div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" id="cancelEditMemberProfileBtn">Cancel</button>
+      <button class="btn btn-primary" id="saveMemberProfileBtn"><i class="fa-solid fa-floppy-disk"></i> Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<!-- Book Class Confirm Modal -->
+<div class="modal-overlay" id="bookClassModal" style="display:none;">
+  <div class="modal" style="max-width:420px;">
+    <div class="modal-header">
+      <h3>Confirm Booking</h3>
+      <div class="modal-close" id="closeBookModal"><i class="fa-solid fa-xmark"></i></div>
+    </div>
+    <div class="modal-body" style="text-align:center;padding:32px 24px;">
+      <div style="width:60px;height:60px;background:rgba(46,204,113,0.1);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
+        <i class="fa-solid fa-calendar-check" style="font-size:24px;color:var(--accent-green);"></i>
+      </div>
+      <h4 style="color:var(--text-primary);margin-bottom:8px;font-size:18px;" id="bookModalClassName">Yoga & Flexibility</h4>
+      <p style="color:var(--text-secondary);font-size:14px;" id="bookModalDetails">Sarah Lee · Thursday, Jul 17 · 10:00 AM · 75 min</p>
+    </div>
+    <div class="modal-footer" style="justify-content:center;">
+      <button class="btn btn-secondary" id="cancelBookingBtn">Cancel</button>
+      <button class="btn btn-success" id="confirmBookingBtn"><i class="fa-solid fa-check"></i> Confirm Booking</button>
+    </div>
+  </div>
+</div>
+
+<!-- Cancel Booking Confirm Modal -->
+<div class="modal-overlay" id="cancelBookModal" style="display:none;">
+  <div class="modal" style="max-width:420px;">
+    <div class="modal-header">
+      <h3>Cancel Booking</h3>
+      <div class="modal-close" id="closeCancelBook"><i class="fa-solid fa-xmark"></i></div>
+    </div>
+    <div class="modal-body" style="text-align:center;padding:28px 24px;">
+      <div style="width:56px;height:56px;background:rgba(232,64,87,0.1);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;">
+        <i class="fa-solid fa-calendar-xmark" style="font-size:22px;color:var(--accent-red);"></i>
+      </div>
+      <h4 style="color:var(--text-primary);margin-bottom:8px;font-size:18px;">Cancel this booking?</h4>
+      <p style="color:var(--text-secondary);font-size:14px;" id="cancelBookDetails">Your spot will be released and cannot be guaranteed if you rebook.</p>
+    </div>
+    <div class="modal-footer" style="justify-content:center;">
+      <button class="btn btn-secondary" id="keepBookingBtn">Keep Booking</button>
+      <button class="btn btn-danger" id="confirmCancelBookBtn"><i class="fa-solid fa-xmark"></i> Yes, Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script src="./memberdashboard.js"></script>
+</body>
+</html>

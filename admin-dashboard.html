@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Dashboard — IRONPEAK Gym</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body class="dashboard-body">
+
+  <!-- ══ SIDEBAR ══ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon"><i class="fa-solid fa-dumbbell"></i></div>
+      <div>
+        <div class="brand-text">IRON<span>PEAK</span></div>
+        <div class="brand-sub">Management</div>
+      </div>
+    </div>
+
+    <div class="sidebar-user">
+      <div class="user-avatar">SA</div>
+      <div class="user-info">
+        <div class="user-name">Super Admin</div>
+        <div class="user-role">Administrator</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Main</div>
+
+      <a href="admin-dashboard.html" class="nav-item active" id="nav-dashboard">
+        <i class="fa-solid fa-gauge-high"></i>
+        Dashboard
+      </a>
+      <a href="members.html" class="nav-item" id="nav-members">
+        <i class="fa-solid fa-users"></i>
+        Members
+        <span class="nav-badge">2</span>
+      </a>
+      <a href="trainers.html" class="nav-item" id="nav-trainers">
+        <i class="fa-solid fa-person-running"></i>
+        Trainers
+      </a>
+      <a href="classes.html" class="nav-item" id="nav-classes">
+        <i class="fa-solid fa-calendar-days"></i>
+        Classes
+      </a>
+
+      <div class="nav-section-label">Finance</div>
+
+      <a href="payments.html" class="nav-item" id="nav-payments">
+        <i class="fa-solid fa-credit-card"></i>
+        Payments
+      </a>
+
+      <div class="nav-section-label">Operations</div>
+
+      <a href="attendance.html" class="nav-item" id="nav-attendance">
+        <i class="fa-solid fa-clipboard-check"></i>
+        Attendance
+      </a>
+      <a href="reports.html" class="nav-item" id="nav-reports">
+        <i class="fa-solid fa-chart-bar"></i>
+        Reports
+      </a>
+    </nav>
+
+    <div class="nav-logout">
+      <a href="index.html" class="nav-item" id="nav-logout">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        Logout
+      </a>
+    </div>
+  </aside>
+
+  <div id="searchResults" style="
+  position:absolute;
+  background:#111;
+  width:300px;
+  max-height:250px;
+  overflow:auto;
+  border:1px solid #333;
+  display:none;
+  z-index:999;
+"></div>
+
+  <!-- ══ TOPBAR ══ -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-left">
+      <div class="topbar-title">Dashboard</div>
+      <div class="topbar-breadcrumb">
+        <span>Home</span>
+        <span class="bc-sep">/</span>
+        <span class="bc-current">Overview</span>
+      </div>
+    </div>
+    <div class="topbar-search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" id="globalSearch" placeholder="Search members, classes…" />
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-btn" id="notificationsBtn">
+        <i class="fa-solid fa-bell"></i>
+        <span class="badge-dot"></span>
+      </div>
+      <div class="topbar-btn" id="settingsBtn">
+        <i class="fa-solid fa-gear"></i>
+      </div>
+      <div class="topbar-avatar" id="profileMenu" title="Admin Profile">SA</div>
+    </div>
+  </header>
+
+  <!-- ══ MAIN CONTENT ══ -->
+  <main class="main-content" id="mainContent">
+
+    <!-- Page Header -->
+    <div class="page-header">
+      <div class="page-header-left">
+        <h1>Overview</h1>
+        <p>Welcome back, Super Admin — here's what's happening today.</p>
+      </div>
+      <div class="page-header-right">
+        <span style="font-size:12px; color:var(--text-muted); background:var(--bg-card); border:1px solid var(--border); padding:8px 14px; border-radius:var(--radius);">
+          <i class="fa-regular fa-calendar" style="margin-right:6px; color:var(--accent);"></i>
+          <span id="currentDate">Tuesday, July 15, 2025</span>
+        </span>
+        <button class="btn btn-primary btn-sm" id="addMemberQuickBtn">
+          <i class="fa-solid fa-plus"></i> Add Member
+        </button>
+      </div>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="stats-grid" id="statsGrid">
+      <div class="stat-card accent-orange" id="statTotalMembers">
+        <div class="stat-card-top">
+          <div class="stat-icon orange"><i class="fa-solid fa-users"></i></div>
+          <span class="stat-change up"><i class="fa-solid fa-arrow-up"></i> 12%</span>
+        </div>
+        <div class="stat-value">248</div>
+        <div class="stat-label">Total Members</div>
+      </div>
+
+      <div class="stat-card accent-green" id="statActiveMembers">
+        <div class="stat-card-top">
+          <div class="stat-icon green"><i class="fa-solid fa-circle-check"></i></div>
+          <span class="stat-change up"><i class="fa-solid fa-arrow-up"></i> 8%</span>
+        </div>
+        <div class="stat-value">196</div>
+        <div class="stat-label">Active Members</div>
+      </div>
+
+      <div class="stat-card accent-red" id="statExpiredMembers">
+        <div class="stat-card-top">
+          <div class="stat-icon red"><i class="fa-solid fa-circle-xmark"></i></div>
+          <span class="stat-change down"><i class="fa-solid fa-arrow-down"></i> 3%</span>
+        </div>
+        <div class="stat-value">52</div>
+        <div class="stat-label">Expired Members</div>
+      </div>
+
+      <div class="stat-card accent-blue" id="statRevenue">
+        <div class="stat-card-top">
+          <div class="stat-icon blue"><i class="fa-solid fa-dollar-sign"></i></div>
+          <span class="stat-change up"><i class="fa-solid fa-arrow-up"></i> 18%</span>
+        </div>
+        <div class="stat-value">$24.6K</div>
+        <div class="stat-label">Total Revenue</div>
+      </div>
+
+      <div class="stat-card accent-purple" id="statTodayAttendance">
+        <div class="stat-card-top">
+          <div class="stat-icon purple"><i class="fa-solid fa-clipboard-check"></i></div>
+          <span class="stat-change up"><i class="fa-solid fa-arrow-up"></i> 5%</span>
+        </div>
+        <div class="stat-value">84</div>
+        <div class="stat-label">Today's Attendance</div>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="card" style="margin-bottom:24px;" id="quickActionsCard">
+      <div class="card-header">
+        <h3><i class="fa-solid fa-bolt"></i> Quick Actions</h3>
+      </div>
+      <div class="card-body">
+        <div class="quick-actions" id="quickActionsGrid">
+          <a href="members.html" class="quick-action-btn">
+            <i class="fa-solid fa-user-plus"></i>
+            <span>Add Member</span>
+          </a>
+          <a href="payments.html" class="quick-action-btn">
+            <i class="fa-solid fa-money-bill-wave"></i>
+            <span>Record Payment</span>
+          </a>
+          <a href="attendance.html" class="quick-action-btn">
+            <i class="fa-solid fa-clipboard-check"></i>
+            <span>Mark Attendance</span>
+          </a>
+          <a href="classes.html" class="quick-action-btn">
+            <i class="fa-solid fa-calendar-plus"></i>
+            <span>Schedule Class</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row: Recent Members + Activity -->
+    <div class="grid-2-1" style="margin-bottom:24px;">
+
+      <!-- Recent Members -->
+      <div class="card" id="recentMembersCard">
+        <div class="card-header">
+          <h3><i class="fa-solid fa-users"></i> Recent Members</h3>
+          <a href="members.html" class="btn btn-secondary btn-sm">View All</a>
+        </div>
+        <div class="card-body" style="padding:0;">
+          <div class="table-wrap">
+            <table class="data-table" id="recentMembersTable">
+              <thead>
+                <tr>
+                  <th>Member</th>
+                  <th>Plan</th>
+                  <th>Joined</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <div class="member-cell">
+                      <div class="mini-avatar blue">AJ</div>
+                      <div>
+                        <div class="cell-name">Alex Johnson</div>
+                        <div class="cell-sub">ID: #MBR-001</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="badge badge-annual">Annual</span></td>
+                  <td style="color:var(--text-secondary);">Jul 10, 2025</td>
+                  <td><span class="badge badge-active">Active</span></td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="member-cell">
+                      <div class="mini-avatar green">SR</div>
+                      <div>
+                        <div class="cell-name">Sara Rahman</div>
+                        <div class="cell-sub">ID: #MBR-002</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="badge badge-monthly">Monthly</span></td>
+                  <td style="color:var(--text-secondary);">Jul 8, 2025</td>
+                  <td><span class="badge badge-active">Active</span></td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="member-cell">
+                      <div class="mini-avatar orange">MK</div>
+                      <div>
+                        <div class="cell-name">Marcus King</div>
+                        <div class="cell-sub">ID: #MBR-003</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="badge badge-monthly">Monthly</span></td>
+                  <td style="color:var(--text-secondary);">Jul 5, 2025</td>
+                  <td><span class="badge badge-expired">Expired</span></td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="member-cell">
+                      <div class="mini-avatar purple">TW</div>
+                      <div>
+                        <div class="cell-name">Tina Wong</div>
+                        <div class="cell-sub">ID: #MBR-004</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="badge badge-annual">Annual</span></td>
+                  <td style="color:var(--text-secondary);">Jul 3, 2025</td>
+                  <td><span class="badge badge-active">Active</span></td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="member-cell">
+                      <div class="mini-avatar red">DM</div>
+                      <div>
+                        <div class="cell-name">Daniel Mora</div>
+                        <div class="cell-sub">ID: #MBR-005</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="badge badge-monthly">Monthly</span></td>
+                  <td style="color:var(--text-secondary);">Jul 1, 2025</td>
+                  <td><span class="badge badge-pending">Pending</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Activity Feed -->
+      <div class="card" id="activityFeedCard">
+        <div class="card-header">
+          <h3><i class="fa-solid fa-bolt"></i> Activity</h3>
+        </div>
+        <div class="card-body">
+          <div class="activity-list" id="activityList">
+            <div class="activity-item">
+              <div class="activity-icon green" style="background:rgba(46,204,113,0.1);">
+                <i class="fa-solid fa-user-plus" style="color:var(--accent-green);font-size:13px;"></i>
+              </div>
+              <div class="activity-content">
+                <div class="activity-text"><strong>Alex Johnson</strong> joined as a new member</div>
+                <div class="activity-time">2 hours ago</div>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon orange" style="background:rgba(245,166,35,0.1);">
+                <i class="fa-solid fa-credit-card" style="color:var(--accent);font-size:13px;"></i>
+              </div>
+              <div class="activity-content">
+                <div class="activity-text"><strong>Sara Rahman</strong> paid Monthly plan — $49</div>
+                <div class="activity-time">3 hours ago</div>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon blue" style="background:rgba(61,142,248,0.1);">
+                <i class="fa-solid fa-calendar" style="color:var(--accent-blue);font-size:13px;"></i>
+              </div>
+              <div class="activity-content">
+                <div class="activity-text"><strong>HIIT Blast</strong> class scheduled for tomorrow</div>
+                <div class="activity-time">5 hours ago</div>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon red" style="background:rgba(232,64,87,0.1);">
+                <i class="fa-solid fa-triangle-exclamation" style="color:var(--accent-red);font-size:13px;"></i>
+              </div>
+              <div class="activity-content">
+                <div class="activity-text"><strong>Marcus King</strong>'s membership has expired</div>
+                <div class="activity-time">Yesterday</div>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon purple" style="background:rgba(155,89,182,0.1);">
+                <i class="fa-solid fa-person-running" style="color:var(--accent-purple);font-size:13px;"></i>
+              </div>
+              <div class="activity-content">
+                <div class="activity-text"><strong>Coach James</strong> was assigned 12 new members</div>
+                <div class="activity-time">Yesterday</div>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon orange" style="background:rgba(245,166,35,0.1);">
+                <i class="fa-solid fa-clipboard-check" style="color:var(--accent);font-size:13px;"></i>
+              </div>
+              <div class="activity-content">
+                <div class="activity-text">84 members checked in today</div>
+                <div class="activity-time">Today at 6:00 AM</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Row: Today's Classes + Expiring Memberships -->
+    <div class="grid-2">
+
+      <!-- Today's Classes -->
+      <div class="card" id="todayClassesCard">
+        <div class="card-header">
+          <h3><i class="fa-solid fa-calendar-day"></i> Today's Classes</h3>
+          <a href="classes.html" class="btn btn-secondary btn-sm">Schedule</a>
+        </div>
+        <div class="card-body" style="display:flex; flex-direction:column; gap:12px;">
+          <div class="class-card">
+            <div class="class-time-block">
+              <div class="time">6:00</div>
+              <div class="ampm">AM</div>
+            </div>
+            <div class="class-info">
+              <div class="class-name">Morning HIIT Blast</div>
+              <div class="class-meta">
+                <span class="class-meta-item"><i class="fa-solid fa-person-running"></i> Coach James</span>
+                <span class="class-meta-item"><i class="fa-solid fa-users"></i> 18/25</span>
+              </div>
+            </div>
+            <span class="badge badge-active">Live</span>
+          </div>
+          <div class="class-card">
+            <div class="class-time-block">
+              <div class="time">10:00</div>
+              <div class="ampm">AM</div>
+            </div>
+            <div class="class-info">
+              <div class="class-name">Yoga & Flexibility</div>
+              <div class="class-meta">
+                <span class="class-meta-item"><i class="fa-solid fa-person-running"></i> Sarah Lee</span>
+                <span class="class-meta-item"><i class="fa-solid fa-users"></i> 12/20</span>
+              </div>
+            </div>
+            <span class="badge badge-pending">Upcoming</span>
+          </div>
+          <div class="class-card">
+            <div class="class-time-block">
+              <div class="time">5:30</div>
+              <div class="ampm">PM</div>
+            </div>
+            <div class="class-info">
+              <div class="class-name">Power Lifting</div>
+              <div class="class-meta">
+                <span class="class-meta-item"><i class="fa-solid fa-person-running"></i> Mike Torres</span>
+                <span class="class-meta-item"><i class="fa-solid fa-users"></i> 8/15</span>
+              </div>
+            </div>
+            <span class="badge badge-pending">Upcoming</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Expiring Memberships -->
+      <div class="card" id="expiringCard">
+        <div class="card-header">
+          <h3><i class="fa-solid fa-clock"></i> Expiring Soon</h3>
+          <span style="font-size:12px; color:var(--accent-red); font-weight:600;">5 members</span>
+        </div>
+        <div class="card-body" style="padding:0;">
+          <table class="data-table" id="expiringTable">
+            <thead>
+              <tr>
+                <th>Member</th>
+                <th>Plan</th>
+                <th>Expires</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div class="member-cell">
+                    <div class="mini-avatar red">LP</div>
+                    <div class="cell-name">Lisa Park</div>
+                  </div>
+                </td>
+                <td><span class="badge badge-monthly">Monthly</span></td>
+                <td style="color:var(--accent-red); font-weight:600;">Tomorrow</td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="member-cell">
+                    <div class="mini-avatar orange">JT</div>
+                    <div class="cell-name">Jake Turner</div>
+                  </div>
+                </td>
+                <td><span class="badge badge-annual">Annual</span></td>
+                <td style="color:var(--accent-red); font-weight:600;">Jul 18</td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="member-cell">
+                    <div class="mini-avatar blue">NK</div>
+                    <div class="cell-name">Nina Kim</div>
+                  </div>
+                </td>
+                <td><span class="badge badge-monthly">Monthly</span></td>
+                <td style="color:var(--accent);">Jul 20</td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="member-cell">
+                    <div class="mini-avatar purple">RB</div>
+                    <div class="cell-name">Ryan Blake</div>
+                  </div>
+                </td>
+                <td><span class="badge badge-monthly">Monthly</span></td>
+                <td style="color:var(--accent);">Jul 22</td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="member-cell">
+                    <div class="mini-avatar green">CL</div>
+                    <div class="cell-name">Chloe Liu</div>
+                  </div>
+                </td>
+                <td><span class="badge badge-annual">Annual</span></td>
+                <td style="color:var(--text-secondary);">Jul 25</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+<script src="./admin-dashboard.js"></script>
+</body>
+</html>

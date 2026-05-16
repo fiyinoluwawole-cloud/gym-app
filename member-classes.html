@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Member Classes — IRONPEAK Gym</title>
+
+  <link rel="stylesheet" href="style.css"/>
+
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  />
+</head>
+
+<body class="dashboard-body">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <div class="sidebar-brand">
+      <div class="brand-icon">
+        <i class="fa-solid fa-dumbbell"></i>
+      </div>
+
+      <div>
+        <div class="brand-text">
+          IRON<span>PEAK</span>
+        </div>
+
+        <div class="brand-sub">
+          Member Panel
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-user">
+      <div class="user-avatar">M</div>
+
+      <div class="user-info">
+        <div class="user-name" id="memberName">
+          Member
+        </div>
+
+        <div class="user-role">
+          Gym Member
+        </div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+
+      <div class="nav-section-label">
+        Main
+      </div>
+
+      <a href="memberdashboard.html" class="nav-item">
+        <i class="fa-solid fa-gauge-high"></i>
+        Dashboard
+      </a>
+
+      <a href="memberprofile.html" class="nav-item">
+        <i class="fa-solid fa-user"></i>
+        Profile
+      </a>
+
+      <a href="memberclasses.html" class="nav-item active">
+        <i class="fa-solid fa-calendar-days"></i>
+        Classes
+      </a>
+
+      <a href="member-payments.html" class="nav-item">
+        <i class="fa-solid fa-credit-card"></i>
+        Payments
+      </a>
+
+    </nav>
+
+    <div class="nav-logout">
+      <a href="index.html" class="nav-item" id="logoutBtn">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        Logout
+      </a>
+    </div>
+
+  </aside>
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+
+    <div class="topbar-left">
+
+      <div class="topbar-title">
+        Classes
+      </div>
+
+      <div class="topbar-breadcrumb">
+        <span>Home</span>
+        <span class="bc-sep">/</span>
+        <span class="bc-current">Classes</span>
+      </div>
+
+    </div>
+
+  </header>
+
+  <!-- MAIN -->
+  <main class="main-content">
+
+    <div class="page-header">
+
+      <div class="page-header-left">
+        <h1>Available Classes</h1>
+
+        <p>
+          Book and manage your gym classes
+        </p>
+      </div>
+
+    </div>
+
+    <!-- CLASS GRID -->
+    <div
+      style="
+        display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+        gap:20px;
+      "
+      id="classesContainer"
+    >
+
+    </div>
+
+  </main>
+
+  <script src="./memberclasses.js"></script>
+
+</body>
+</html>

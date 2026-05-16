@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Payments — IRONPEAK Gym</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body class="dashboard-body">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon"><i class="fa-solid fa-dumbbell"></i></div>
+      <div>
+        <div class="brand-text">IRON<span>PEAK</span></div>
+        <div class="brand-sub">Management</div>
+      </div>
+    </div>
+    <div class="sidebar-user">
+      <div class="user-avatar">SA</div>
+      <div class="user-info">
+        <div class="user-name">Super Admin</div>
+        <div class="user-role">Administrator</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Main</div>
+      <a href="admin-dashboard.html" class="nav-item"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+      <a href="members.html" class="nav-item"><i class="fa-solid fa-users"></i> Members</a>
+      <a href="trainers.html" class="nav-item"><i class="fa-solid fa-person-running"></i> Trainers</a>
+      <a href="classes.html" class="nav-item"><i class="fa-solid fa-calendar-days"></i> Classes</a>
+      <div class="nav-section-label">Finance</div>
+      <a href="payments.html" class="nav-item active"><i class="fa-solid fa-credit-card"></i> Payments</a>
+      <div class="nav-section-label">Operations</div>
+      <a href="attendance.html" class="nav-item"><i class="fa-solid fa-clipboard-check"></i> Attendance</a>
+      <a href="reports.html" class="nav-item"><i class="fa-solid fa-chart-bar"></i> Reports</a>
+    </nav>
+    <div class="nav-logout">
+      <a href="index.html" class="nav-item"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+    </div>
+  </aside>
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="topbar-title">Payments</div>
+      <div class="topbar-breadcrumb">
+        <span>Home</span><span class="bc-sep">/</span><span class="bc-current">Payments</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-btn"><i class="fa-solid fa-bell"></i><span class="badge-dot"></span></div>
+      <div class="topbar-avatar">SA</div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="main-content">
+
+    <div class="page-header">
+      <div class="page-header-left">
+        <h1>Payments</h1>
+        <p>Record and track all membership payments</p>
+      </div>
+      <div class="page-header-right">
+        <button class="btn btn-secondary btn-sm" id="exportPaymentsBtn">
+          <i class="fa-solid fa-download"></i> Export
+        </button>
+      </div>
+    </div>
+
+    <!-- Revenue Stats -->
+    <div class="stats-grid" style="grid-template-columns: repeat(4, 1fr); margin-bottom:24px;">
+      <div class="stat-card accent-green">
+        <div class="stat-card-top"><div class="stat-icon green"><i class="fa-solid fa-dollar-sign"></i></div><span class="stat-change up"><i class="fa-solid fa-arrow-up"></i> 18%</span></div>
+        <div class="stat-value">$24.6K</div>
+        <div class="stat-label">Total Revenue</div>
+      </div>
+      <div class="stat-card accent-blue">
+        <div class="stat-card-top"><div class="stat-icon blue"><i class="fa-solid fa-calendar-check"></i></div></div>
+        <div class="stat-value">$3.8K</div>
+        <div class="stat-label">This Month</div>
+      </div>
+      <div class="stat-card accent-orange">
+        <div class="stat-card-top"><div class="stat-icon orange"><i class="fa-solid fa-receipt"></i></div></div>
+        <div class="stat-value">162</div>
+        <div class="stat-label">Total Transactions</div>
+      </div>
+      <div class="stat-card accent-red">
+        <div class="stat-card-top"><div class="stat-icon red"><i class="fa-solid fa-hourglass-half"></i></div></div>
+        <div class="stat-value">$1.2K</div>
+        <div class="stat-label">Pending</div>
+      </div>
+    </div>
+
+    <div class="grid-1-2" style="align-items:start;">
+
+      <!-- Payment Form -->
+      <div class="card" id="paymentFormCard">
+        <div class="card-header">
+          <h3><i class="fa-solid fa-money-bill-wave"></i> Record Payment</h3>
+        </div>
+        <div class="card-body section-form">
+          <form id="paymentForm" novalidate>
+            <input type="hidden" id="editPaymentId" value="" />
+
+            <div class="form-group">
+              <label for="paymentMember">Member</label>
+              <select id="paymentMember" name="member_id" class="form-select" required>
+                <option value="">-- Select Member --</option>
+                <option value="1">Alex Johnson (#MBR-001)</option>
+                <option value="2">Sara Rahman (#MBR-002)</option>
+                <option value="3">Marcus King (#MBR-003)</option>
+                <option value="4">Tina Wong (#MBR-004)</option>
+                <option value="5">Daniel Mora (#MBR-005)</option>
+                <option value="6">Lisa Park (#MBR-006)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="paymentPlan">Membership Plan</label>
+              <select id="paymentPlan" name="plan" class="form-select" required>
+                <option value="">-- Select Plan --</option>
+                <option value="monthly">Monthly — $49.00</option>
+                <option value="annual">Annual — $499.00</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="paymentAmount">Amount ($)</label>
+              <div class="input-icon-wrap">
+                <i class="fa-solid fa-dollar-sign input-icon"></i>
+                <input type="number" id="paymentAmount" name="amount" class="form-control" placeholder="0.00" min="0" step="0.01" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="paymentMethod">Payment Method</label>
+              <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px;" id="paymentMethodSelector">
+                <div class="role-option">
+                  <input type="radio" name="payment_method" id="pm-cash" value="cash" />
+                  <label for="pm-cash">
+                    <i class="fa-solid fa-money-bill"></i>
+                    Cash
+                  </label>
+                </div>
+                <div class="role-option">
+                  <input type="radio" name="payment_method" id="pm-transfer" value="transfer" />
+                  <label for="pm-transfer">
+                    <i class="fa-solid fa-building-columns"></i>
+                    Transfer
+                  </label>
+                </div>
+                <div class="role-option">
+                  <input type="radio" name="payment_method" id="pm-pos" value="pos" checked />
+                  <label for="pm-pos">
+                    <i class="fa-solid fa-credit-card"></i>
+                    POS
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="paymentDate">Payment Date</label>
+                <input type="date" id="paymentDate" name="date" class="form-control" />
+              </div>
+              <div class="form-group">
+                <label for="paymentStatus">Status</label>
+                <select id="paymentStatus" name="status" class="form-select">
+                  <option value="paid">Paid</option>
+                  <option value="pending">Pending</option>
+                  <option value="failed">Failed</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="paymentNotes">Notes (Optional)</label>
+              <textarea id="paymentNotes" name="notes" class="form-control" rows="2" placeholder="Any notes about this payment…" style="resize:vertical;"></textarea>
+            </div>
+
+            <div style="display:flex; gap:10px;">
+              <button type="submit" id="savePaymentBtn" class="btn btn-primary btn-full">
+                <i class="fa-solid fa-floppy-disk"></i> Record Payment
+              </button>
+              <button type="button" id="clearPaymentFormBtn" class="btn btn-secondary">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Payment History -->
+      <div class="card" id="paymentHistoryCard">
+        <div class="card-header">
+          <h3><i class="fa-solid fa-clock-rotate-left"></i> Payment History</h3>
+          <div style="display:flex; gap:8px;">
+            <select class="form-select" id="filterPaymentStatus" style="width:auto;padding:7px 32px 7px 12px;font-size:12px;">
+              <option value="">All Status</option>
+              <option value="paid">Paid</option>
+              <option value="pending">Pending</option>
+              <option value="failed">Failed</option>
+            </select>
+          </div>
+        </div>
+        <div class="card-body" style="padding:0;">
+          <div class="table-wrap">
+            <table class="data-table" id="paymentsTable">
+              <thead>
+                <tr>
+                  <th>Txn ID</th>
+                  <th>Member</th>
+                  <th>Plan</th>
+                  <th>Amount</th>
+                  <th>Method</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="paymentsTableBody">
+                <tr>
+                  <td style="color:var(--text-muted);font-weight:600;font-size:12px;">#TXN-0162</td>
+                  <td>
+                    <div class="member-cell">
+                      <div class="mini-avatar blue">AJ</div>
+                      <div class="cell-name">Alex Johnson</div>
+                    </div>
+                  </td>
+                  <td><span class="badge badge-annual">Annual</span></td>
+                  <td style="font-weight:700;color:var(--accent-green);">$499.00</td>
+                  <td><span style="display:flex;align-items:center;gap:5px;color:var(--text-secondary);"><i class="fa-solid fa-credit-card" style="font-size:11px;"></i> POS</span></td>
+                  <td style="color:var(--text-secondary);">Jul 10, 2025</td>
+                  <td><span class="badge badge-paid">Paid</span></td>
+                  <td><button class="btn btn-secondary btn-icon btn-sm" data-id="TXN-0162" data-action="view-payment"><i class="fa-solid fa-eye"></i></button></td>
+                </tr>
+                <tr>
+                  <td style="color:var(--text-muted);font-weight:600;font-size:12px;">#TXN-0161</td>
+                  <td>
+                    <div class="member-cell">
+                      <div class="mini-avatar green">SR</div>
+                      <div class="cell-name">Sara Rahman</div>
+                    </div>
+                  </td>
+                  <td><span class="badge badge-monthly">Monthly</span></td>
+                  <td style="font-weight:700;color:var(--accent-green);">$49.00</td>
+                  <td><span style="display:flex;align-items:center;gap:5px;color:var(--text-secondary);"><i class="fa-solid fa-money-bill" style="font-size:11px;"></i> Cash</span></td>
+                  <td style="color:var(--text-secondary);">Jul 8, 2025</td>
+                  <td><span class="badge badge-paid">Paid</span></td>
+                  <td><button class="btn btn-secondary btn-icon btn-sm" data-id="TXN-0161" data-action="view-payment"><i class="fa-solid fa-eye"></i></button></td>
+                </tr>
+                <tr>
+                  <td style="color:var(--text-muted);font-weight:600;font-size:12px;">#TXN-0160</td>
+                  <td>
+                    <div class="member-cell">
+                      <div class="mini-avatar orange">MK</div>
+                      <div class="cell-name">Marcus King</div>
+                    </div>
+                  </td>
+                  <td><span class="badge badge-monthly">Monthly</span></td>
+                  <td style="font-weight:700;color:var(--accent);">$49.00</td>
+                  <td><span style="display:flex;align-items:center;gap:5px;color:var(--text-secondary);"><i class="fa-solid fa-building-columns" style="font-size:11px;"></i> Transfer</span></td>
+                  <td style="color:var(--text-secondary);">Jul 5, 2025</td>
+                  <td><span class="badge badge-pending">Pending</span></td>
+                  <td><button class="btn btn-secondary btn-icon btn-sm" data-id="TXN-0160" data-action="view-payment"><i class="fa-solid fa-eye"></i></button></td>
+                </tr>
+                <tr>
+                  <td style="color:var(--text-muted);font-weight:600;font-size:12px;">#TXN-0159</td>
+                  <td>
+                    <div class="member-cell">
+                      <div class="mini-avatar purple">TW</div>
+                      <div class="cell-name">Tina Wong</div>
+                    </div>
+                  </td>
+                  <td><span class="badge badge-annual">Annual</span></td>
+                  <td style="font-weight:700;color:var(--accent-green);">$499.00</td>
+                  <td><span style="display:flex;align-items:center;gap:5px;color:var(--text-secondary);"><i class="fa-solid fa-credit-card" style="font-size:11px;"></i> POS</span></td>
+                  <td style="color:var(--text-secondary);">Jul 3, 2025</td>
+                  <td><span class="badge badge-paid">Paid</span></td>
+                  <td><button class="btn btn-secondary btn-icon btn-sm" data-id="TXN-0159" data-action="view-payment"><i class="fa-solid fa-eye"></i></button></td>
+                </tr>
+                <tr>
+                  <td style="color:var(--text-muted);font-weight:600;font-size:12px;">#TXN-0158</td>
+                  <td>
+                    <div class="member-cell">
+                      <div class="mini-avatar red">LP</div>
+                      <div class="cell-name">Lisa Park</div>
+                    </div>
+                  </td>
+                  <td><span class="badge badge-monthly">Monthly</span></td>
+                  <td style="font-weight:700;color:var(--accent-red);">$49.00</td>
+                  <td><span style="display:flex;align-items:center;gap:5px;color:var(--text-secondary);"><i class="fa-solid fa-credit-card" style="font-size:11px;"></i> POS</span></td>
+                  <td style="color:var(--text-secondary);">Jun 28, 2025</td>
+                  <td><span class="badge badge-expired">Failed</span></td>
+                  <td><button class="btn btn-secondary btn-icon btn-sm" data-id="TXN-0158" data-action="view-payment"><i class="fa-solid fa-eye"></i></button></td>
+                </tr>
+                <tr>
+                  <td style="color:var(--text-muted);font-weight:600;font-size:12px;">#TXN-0157</td>
+                  <td>
+                    <div class="member-cell">
+                      <div class="mini-avatar green">NK</div>
+                      <div class="cell-name">Nina Kim</div>
+                    </div>
+                  </td>
+                  <td><span class="badge badge-monthly">Monthly</span></td>
+                  <td style="font-weight:700;color:var(--accent-green);">$49.00</td>
+                  <td><span style="display:flex;align-items:center;gap:5px;color:var(--text-secondary);"><i class="fa-solid fa-money-bill" style="font-size:11px;"></i> Cash</span></td>
+                  <td style="color:var(--text-secondary);">Jun 20, 2025</td>
+                  <td><span class="badge badge-paid">Paid</span></td>
+                  <td><button class="btn btn-secondary btn-icon btn-sm" data-id="TXN-0157" data-action="view-payment"><i class="fa-solid fa-eye"></i></button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Pagination -->
+          <div style="display:flex; align-items:center; justify-content:space-between; padding:14px 20px; border-top:1px solid var(--border);">
+            <span style="font-size:13px; color:var(--text-muted);">Showing 1–10 of 162 transactions</span>
+            <div style="display:flex; gap:6px;">
+              <button class="btn btn-secondary btn-sm" id="prevPayPage"><i class="fa-solid fa-chevron-left"></i></button>
+              <button class="btn btn-primary btn-sm">1</button>
+              <button class="btn btn-secondary btn-sm">2</button>
+              <button class="btn btn-secondary btn-sm">3</button>
+              <button class="btn btn-secondary btn-sm" id="nextPayPage"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+
+  <script src="./payments.js"></script>
+</body>
+</html>

@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Attendance — IRONPEAK Gym</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body class="dashboard-body">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon"><i class="fa-solid fa-dumbbell"></i></div>
+      <div>
+        <div class="brand-text">IRON<span>PEAK</span></div>
+        <div class="brand-sub">Management</div>
+      </div>
+    </div>
+    <div class="sidebar-user">
+      <div class="user-avatar">SA</div>
+      <div class="user-info">
+        <div class="user-name">Super Admin</div>
+        <div class="user-role">Administrator</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Main</div>
+      <a href="admin-dashboard.html" class="nav-item"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+      <a href="members.html" class="nav-item"><i class="fa-solid fa-users"></i> Members</a>
+      <a href="trainers.html" class="nav-item"><i class="fa-solid fa-person-running"></i> Trainers</a>
+      <a href="classes.html" class="nav-item"><i class="fa-solid fa-calendar-days"></i> Classes</a>
+      <div class="nav-section-label">Finance</div>
+      <a href="payments.html" class="nav-item"><i class="fa-solid fa-credit-card"></i> Payments</a>
+      <div class="nav-section-label">Operations</div>
+      <a href="attendance.html" class="nav-item active"><i class="fa-solid fa-clipboard-check"></i> Attendance</a>
+      <a href="reports.html" class="nav-item"><i class="fa-solid fa-chart-bar"></i> Reports</a>
+    </nav>
+    <div class="nav-logout">
+      <a href="index.html" class="nav-item"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+    </div>
+  </aside>
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="topbar-title">Attendance</div>
+      <div class="topbar-breadcrumb">
+        <span>Home</span><span class="bc-sep">/</span><span class="bc-current">Attendance</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-btn"><i class="fa-solid fa-bell"></i><span class="badge-dot"></span></div>
+      <div class="topbar-avatar">SA</div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="main-content">
+
+    <div class="page-header">
+      <div class="page-header-left">
+        <h1>Attendance</h1>
+        <p>Track daily check-ins and member attendance records</p>
+      </div>
+      <div class="page-header-right">
+        <button class="btn btn-secondary btn-sm" id="exportAttendanceBtn">
+          <i class="fa-solid fa-download"></i> Export
+        </button>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-grid" style="grid-template-columns:repeat(4,1fr); margin-bottom:24px;">
+      <div class="stat-card accent-orange">
+        <div class="stat-card-top"><div class="stat-icon orange"><i class="fa-solid fa-clipboard-check"></i></div><span class="stat-change up"><i class="fa-solid fa-arrow-up"></i> 5%</span></div>
+        <div class="stat-value">84</div>
+        <div class="stat-label">Today's Check-ins</div>
+      </div>
+      <div class="stat-card accent-green">
+        <div class="stat-card-top"><div class="stat-icon green"><i class="fa-solid fa-calendar-week"></i></div></div>
+        <div class="stat-value">412</div>
+        <div class="stat-label">This Week</div>
+      </div>
+      <div class="stat-card accent-blue">
+        <div class="stat-card-top"><div class="stat-icon blue"><i class="fa-solid fa-calendar"></i></div></div>
+        <div class="stat-value">1.6K</div>
+        <div class="stat-label">This Month</div>
+      </div>
+      <div class="stat-card accent-purple">
+        <div class="stat-card-top"><div class="stat-icon purple"><i class="fa-solid fa-percent"></i></div></div>
+        <div class="stat-value">79%</div>
+        <div class="stat-label">Avg Attendance Rate</div>
+      </div>
+    </div>
+
+    <div class="grid-1-2" style="align-items:start;">
+
+      <!-- Mark Attendance Form -->
+      <div class="card" id="markAttendanceCard">
+        <div class="card-header">
+          <h3><i class="fa-solid fa-user-check"></i> Mark Attendance</h3>
+        </div>
+        <div class="card-body section-form">
+          <form id="attendanceForm" novalidate>
+
+            <div class="form-group">
+              <label for="attendanceMember">Select Member</label>
+              <select id="attendanceMember" name="member_id" class="form-select" required>
+                <option value="">-- Search or Select Member --</option>
+                <option value="1">Alex Johnson (#MBR-001)</option>
+                <option value="2">Sara Rahman (#MBR-002)</option>
+                <option value="3">Marcus King (#MBR-003)</option>
+                <option value="4">Tina Wong (#MBR-004)</option>
+                <option value="5">Daniel Mora (#MBR-005)</option>
+                <option value="6">Lisa Park (#MBR-006)</option>
+                <option value="7">Jake Turner (#MBR-007)</option>
+                <option value="8">Nina Kim (#MBR-008)</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="attendanceDate">Date</label>
+                <input type="date" id="attendanceDate" name="date" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label for="attendanceTime">Check-in Time</label>
+                <input type="time" id="attendanceTime" name="time" class="form-control" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="attendanceClass">Class (Optional)</label>
+              <select id="attendanceClass" name="class_id" class="form-select">
+                <option value="">General / Free Access</option>
+                <option value="1">6:00 AM — Morning HIIT Blast</option>
+                <option value="2">10:00 AM — Yoga & Flexibility</option>
+                <option value="3">5:30 PM — Power Lifting</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Status</label>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                <div class="role-option">
+                  <input type="radio" name="attendance_status" id="att-present" value="present" checked />
+                  <label for="att-present">
+                    <i class="fa-solid fa-circle-check" style="color:var(--accent-green);"></i>
+                    Present
+                  </label>
+                </div>
+                <div class="role-option">
+                  <input type="radio" name="attendance_status" id="att-absent" value="absent" />
+                  <label for="att-absent">
+                    <i class="fa-solid fa-circle-xmark" style="color:var(--accent-red);"></i>
+                    Absent
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" id="markAttendanceBtn" class="btn btn-primary btn-full btn-lg">
+              <i class="fa-solid fa-clipboard-check"></i> Mark Attendance
+            </button>
+
+          </form>
+
+          <!-- Quick Check-in Section -->
+          <hr class="divider" />
+          <p style="font-size:12px;color:var(--text-muted);letter-spacing:1.5px;text-transform:uppercase;font-weight:700;margin-bottom:12px;">Quick Check-in by ID</p>
+          <div style="display:flex; gap:10px;">
+            <div class="input-icon-wrap" style="flex:1;">
+              <i class="fa-solid fa-id-card input-icon"></i>
+              <input type="text" id="quickCheckinId" class="form-control" placeholder="Enter Member ID…" />
+            </div>
+            <button class="btn btn-success" id="quickCheckinBtn">
+              <i class="fa-solid fa-arrow-right-to-bracket"></i> Check In
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Attendance Records -->
+      <div class="card" id="attendanceTableCard">
+        <div class="card-header">
+          <h3><i class="fa-solid fa-table-list"></i> Attendance Records</h3>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <input type="date" id="filterAttDate" class="form-control" style="width:auto;padding:7px 12px;font-size:12px;" />
+            <select id="filterAttStatus" class="form-select" style="width:auto;padding:7px 32px 7px 12px;font-size:12px;">
+              <option value="">All</option>
+              <option value="present">Present</option>
+              <option value="absent">Absent</option>
+            </select>
+          </div>
+        </div>
+        <div class="card-body" style="padding:0;">
+          <div class="table-wrap">
+            <table class="data-table" id="attendanceTable">
+              <thead>
+                <tr>
+                  <th>Member ID</th>
+                  <th>Name</th>
+                  <th>Date</th>
+                  <th>Time</th>
+                  <th>Class</th>
+                  <th>Status</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="attendanceTableBody">
+                <tr>
+                  <td style="color:var(--text-muted);font-weight:600;">#MBR-001</td>
+                  <td>
+                    <div class="member-cell">
+                      <div class="mini-avatar blue">AJ</div>
+                      <div class="cell-name">Alex Johnson</div>
+                    </div>
+                  </td>
+                  <td style="color:var(--text-secondary);">Jul 15, 2025</td>
+                  <td style="color:var(--text-secondary);">6:02 AM</td>
+                  <td style="color:var(--text-secondary);font-size:12px;">HIIT Blast</td>
+                  <td><span class="badge badge-present">Present</span></td>
+                  <td><button class="btn btn-danger btn-icon btn-sm" data-id="ATT-001" data-action="delete-att"><i class="fa-solid fa-trash"></i></button></td>
+                </tr>
+                <tr>
+                  <td style="color:var(--text-muted);font-weight:600;">#MBR-002</td>
+                  <td>
+                    <div class="member-cell">
+                      <div class="mini-avatar green">SR</div>
+                      <div class="cell-name">Sara Rahman</div>
+                    </div>
+                  </td>
+                  <td style="color:var(--text-secondary);">Jul 15, 2025</td>
+                  <td style="color:var(--text-secondary);">6:15 AM</td>
+                  <td style="color:var(--text-secondary);font-size:12px;">HIIT Blast</td>
+                  <td><span class="badge badge-present">Present</span></td>
+                  <td><button class="btn btn-danger btn-icon btn-sm" data-id="ATT-002" data-action="delete-att"><i class="fa-solid fa-trash"></i></button></td>
+                </tr>
+                <tr>
+                  <td style="color:var(--text-muted);font-weight:600;">#MBR-003</td>
+                  <td>
+                    <div class="member-cell">
+                      <div class="mini-avatar orange">MK</div>
+                      <div class="cell-name">Marcus King</div>
+                    </div>
+                  </td>
+                  <td style="color:var(--text-secondary);">Jul 15, 2025</td>
+                  <td style="color:var(--text-muted);">—</td>
+                  <td style="color:var(--text-muted);font-size:12px;">—</td>
+                  <td><span class="badge badge-absent">Absent</span></td>
+                  <td><button class="btn btn-danger btn-icon btn-sm" data-id="ATT-003" data-action="delete-att"><i class="fa-solid fa-trash"></i></button></td>
+                </tr>
+                <tr>
+                  <td style="color:var(--text-muted);font-weight:600;">#MBR-004</td>
+                  <td>
+                    <div class="member-cell">
+                      <div class="mini-avatar purple">TW</div>
+                      <div class="cell-name">Tina Wong</div>
+                    </div>
+                  </td>
+                  <td style="color:var(--text-secondary);">Jul 15, 2025</td>
+                  <td style="color:var(--text-secondary);">10:05 AM</td>
+                  <td style="color:var(--text-secondary);font-size:12px;">Yoga</td>
+                  <td><span class="badge badge-present">Present</span></td>
+                  <td><button class="btn btn-danger btn-icon btn-sm" data-id="ATT-004" data-action="delete-att"><i class="fa-solid fa-trash"></i></button></td>
+                </tr>
+                <tr>
+                  <td style="color:var(--text-muted);font-weight:600;">#MBR-005</td>
+                  <td>
+                    <div class="member-cell">
+                      <div class="mini-avatar red">DM</div>
+                      <div class="cell-name">Daniel Mora</div>
+                    </div>
+                  </td>
+                  <td style="color:var(--text-secondary);">Jul 15, 2025</td>
+                  <td style="color:var(--text-secondary);">5:35 PM</td>
+                  <td style="color:var(--text-secondary);font-size:12px;">Power Lifting</td>
+                  <td><span class="badge badge-present">Present</span></td>
+                  <td><button class="btn btn-danger btn-icon btn-sm" data-id="ATT-005" data-action="delete-att"><i class="fa-solid fa-trash"></i></button></td>
+                </tr>
+                <tr>
+                  <td style="color:var(--text-muted);font-weight:600;">#MBR-006</td>
+                  <td>
+                    <div class="member-cell">
+                      <div class="mini-avatar blue">LP</div>
+                      <div class="cell-name">Lisa Park</div>
+                    </div>
+                  </td>
+                  <td style="color:var(--text-secondary);">Jul 14, 2025</td>
+                  <td style="color:var(--text-secondary);">6:00 AM</td>
+                  <td style="color:var(--text-secondary);font-size:12px;">General</td>
+                  <td><span class="badge badge-present">Present</span></td>
+                  <td><button class="btn btn-danger btn-icon btn-sm" data-id="ATT-006" data-action="delete-att"><i class="fa-solid fa-trash"></i></button></td>
+                </tr>
+                <tr>
+                  <td style="color:var(--text-muted);font-weight:600;">#MBR-007</td>
+                  <td>
+                    <div class="member-cell">
+                      <div class="mini-avatar green">NK</div>
+                      <div class="cell-name">Nina Kim</div>
+                    </div>
+                  </td>
+                  <td style="color:var(--text-secondary);">Jul 14, 2025</td>
+                  <td style="color:var(--text-muted);">—</td>
+                  <td style="color:var(--text-muted);font-size:12px;">—</td>
+                  <td><span class="badge badge-absent">Absent</span></td>
+                  <td><button class="btn btn-danger btn-icon btn-sm" data-id="ATT-007" data-action="delete-att"><i class="fa-solid fa-trash"></i></button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Pagination -->
+          <div style="display:flex; align-items:center; justify-content:space-between; padding:14px 20px; border-top:1px solid var(--border);">
+            <span style="font-size:13px; color:var(--text-muted);">Showing 1–10 of 412 records</span>
+            <div style="display:flex; gap:6px;">
+              <button class="btn btn-secondary btn-sm" id="prevAttPage"><i class="fa-solid fa-chevron-left"></i></button>
+              <button class="btn btn-primary btn-sm">1</button>
+              <button class="btn btn-secondary btn-sm">2</button>
+              <button class="btn btn-secondary btn-sm">3</button>
+              <button class="btn btn-secondary btn-sm" id="nextAttPage"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <script src="attendance.js"></script>
+</body>
+</html>

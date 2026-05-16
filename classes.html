@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Classes — IRONPEAK Gym</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body class="dashboard-body">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon"><i class="fa-solid fa-dumbbell"></i></div>
+      <div>
+        <div class="brand-text">IRON<span>PEAK</span></div>
+        <div class="brand-sub">Management</div>
+      </div>
+    </div>
+    <div class="sidebar-user">
+      <div class="user-avatar">SA</div>
+      <div class="user-info">
+        <div class="user-name">Super Admin</div>
+        <div class="user-role">Administrator</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Main</div>
+      <a href="admin-dashboard.html" class="nav-item"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+      <a href="members.html" class="nav-item"><i class="fa-solid fa-users"></i> Members <span class="nav-badge">248</span></a>
+      <a href="trainers.html" class="nav-item"><i class="fa-solid fa-person-running"></i> Trainers</a>
+      <a href="classes.html" class="nav-item active"><i class="fa-solid fa-calendar-days"></i> Classes</a>
+      <div class="nav-section-label">Finance</div>
+      <a href="payments.html" class="nav-item"><i class="fa-solid fa-credit-card"></i> Payments</a>
+      <div class="nav-section-label">Operations</div>
+      <a href="attendance.html" class="nav-item"><i class="fa-solid fa-clipboard-check"></i> Attendance</a>
+      <a href="reports.html" class="nav-item"><i class="fa-solid fa-chart-bar"></i> Reports</a>
+    </nav>
+    <div class="nav-logout">
+      <a href="index.html" class="nav-item"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+    </div>
+  </aside>
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="topbar-title">Classes</div>
+      <div class="topbar-breadcrumb">
+        <span>Home</span><span class="bc-sep">/</span><span class="bc-current">Classes Management</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-btn"><i class="fa-solid fa-bell"></i><span class="badge-dot"></span></div>
+      <div class="topbar-avatar">SA</div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="main-content">
+
+    <div class="page-header">
+      <div class="page-header-left">
+        <h1>Classes Management</h1>
+        <p>Schedule and manage all gym classes</p>
+      </div>
+    </div>
+
+    <div class="grid-1-2" style="align-items:start;">
+
+      <!-- Left: Create Class Form -->
+      <div class="card" id="createClassCard">
+        <div class="card-header">
+          <h3><i class="fa-solid fa-calendar-plus"></i> Schedule a Class</h3>
+        </div>
+        <div class="card-body section-form">
+          <form id="createClassForm" novalidate>
+            <input type="hidden" id="editClassId" value="" />
+
+            <div class="form-group">
+              <label for="className">Class Name</label>
+              <div class="input-icon-wrap">
+                <i class="fa-solid fa-dumbbell input-icon"></i>
+                <input type="text" id="className" name="class_name" class="form-control" placeholder="e.g. Morning HIIT Blast" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="classTrainer">Trainer</label>
+              <select id="classTrainer" name="trainer" class="form-select" required>
+                <option value="">-- Select Trainer --</option>
+                <option value="1">Coach James Davis — HIIT</option>
+                <option value="2">Sarah Lee — Yoga</option>
+                <option value="3">Mike Torres — Powerlifting</option>
+                <option value="4">Priya Kumar — Cardio</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="classDate">Date</label>
+                <div class="input-icon-wrap">
+                  <i class="fa-solid fa-calendar input-icon"></i>
+                  <input type="date" id="classDate" name="date" class="form-control" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="classTime">Time</label>
+                <div class="input-icon-wrap">
+                  <i class="fa-solid fa-clock input-icon"></i>
+                  <input type="time" id="classTime" name="time" class="form-control" required />
+                </div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="classDuration">Duration (minutes)</label>
+                <input type="number" id="classDuration" name="duration" class="form-control" placeholder="e.g. 60" min="15" max="180" />
+              </div>
+              <div class="form-group">
+                <label for="classCapacity">Max Capacity</label>
+                <input type="number" id="classCapacity" name="capacity" class="form-control" placeholder="e.g. 25" min="1" max="100" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="classType">Class Type</label>
+              <select id="classType" name="type" class="form-select">
+                <option value="">-- Select Type --</option>
+                <option value="hiit">HIIT</option>
+                <option value="yoga">Yoga / Flexibility</option>
+                <option value="strength">Strength Training</option>
+                <option value="cardio">Cardio</option>
+                <option value="crossfit">CrossFit</option>
+                <option value="cycling">Cycling</option>
+                <option value="boxing">Boxing</option>
+                <option value="pilates">Pilates</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="classNotes">Description / Notes</label>
+              <textarea id="classNotes" name="notes" class="form-control" rows="3" placeholder="Class description…" style="resize:vertical;"></textarea>
+            </div>
+
+            <div style="display:flex; gap:10px;">
+              <button type="submit" id="saveClassBtn" class="btn btn-primary btn-full">
+                <i class="fa-solid fa-calendar-plus"></i> Schedule Class
+              </button>
+              <button type="button" id="clearClassFormBtn" class="btn btn-secondary">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+
+          </form>
+        </div>
+      </div>
+
+      <!-- Right: Scheduled Classes -->
+      <div>
+        <!-- Stats -->
+        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; margin-bottom:20px;">
+          <div class="stat-card accent-orange" style="padding:16px 18px;">
+            <div class="stat-icon orange" style="width:34px;height:34px;font-size:14px; margin-bottom:8px;"><i class="fa-solid fa-calendar-days"></i></div>
+            <div class="stat-value" style="font-size:28px;">36</div>
+            <div class="stat-label">Total Classes</div>
+          </div>
+          <div class="stat-card accent-green" style="padding:16px 18px;">
+            <div class="stat-icon green" style="width:34px;height:34px;font-size:14px; margin-bottom:8px;"><i class="fa-solid fa-calendar-check"></i></div>
+            <div class="stat-value" style="font-size:28px;">8</div>
+            <div class="stat-label">Today</div>
+          </div>
+          <div class="stat-card accent-blue" style="padding:16px 18px;">
+            <div class="stat-icon blue" style="width:34px;height:34px;font-size:14px; margin-bottom:8px;"><i class="fa-solid fa-users"></i></div>
+            <div class="stat-value" style="font-size:28px;">142</div>
+            <div class="stat-label">Enrolled</div>
+          </div>
+        </div>
+
+        <!-- Classes Table -->
+        <div class="card" id="classesTableCard">
+          <div class="card-header">
+            <h3><i class="fa-solid fa-list"></i> Scheduled Classes</h3>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <select class="form-select" id="filterClassDate" style="width:auto; padding:7px 32px 7px 12px; font-size:12px;">
+                <option value="all">All Dates</option>
+                <option value="today">Today</option>
+                <option value="week">This Week</option>
+                <option value="month">This Month</option>
+              </select>
+            </div>
+          </div>
+          <div class="card-body" style="padding:0;">
+            <div class="table-wrap">
+              <table class="data-table" id="classesTable">
+                <thead>
+                  <tr>
+                    <th>Class</th>
+                    <th>Trainer</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Capacity</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="classesTableBody">
+                  <tr>
+                    <td>
+                      <div style="font-weight:700;color:var(--text-primary);">Morning HIIT Blast</div>
+                      <div style="font-size:11px;color:var(--text-muted);">HIIT · 60 min</div>
+                    </td>
+                    <td>
+                      <div class="member-cell">
+                        <div class="mini-avatar blue">JD</div>
+                        <span style="color:var(--text-secondary);">Coach James</span>
+                      </div>
+                    </td>
+                    <td style="color:var(--text-secondary);">Jul 15, 2025</td>
+                    <td style="color:var(--accent);font-weight:600;">6:00 AM</td>
+                    <td>
+                      <span style="font-weight:600;color:var(--text-primary);">18</span>
+                      <span style="color:var(--text-muted);">/25</span>
+                    </td>
+                    <td><span class="badge badge-active">Live</span></td>
+                    <td>
+                      <div class="actions-cell">
+                        <button class="btn btn-secondary btn-icon btn-sm" data-id="CLS-001" data-action="edit-class" title="Edit"><i class="fa-solid fa-pen"></i></button>
+                        <button class="btn btn-danger btn-icon btn-sm" data-id="CLS-001" data-action="delete-class" title="Delete"><i class="fa-solid fa-trash"></i></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div style="font-weight:700;color:var(--text-primary);">Yoga & Flexibility</div>
+                      <div style="font-size:11px;color:var(--text-muted);">Yoga · 75 min</div>
+                    </td>
+                    <td>
+                      <div class="member-cell">
+                        <div class="mini-avatar green">SL</div>
+                        <span style="color:var(--text-secondary);">Sarah Lee</span>
+                      </div>
+                    </td>
+                    <td style="color:var(--text-secondary);">Jul 15, 2025</td>
+                    <td style="color:var(--accent);font-weight:600;">10:00 AM</td>
+                    <td>
+                      <span style="font-weight:600;color:var(--text-primary);">12</span>
+                      <span style="color:var(--text-muted);">/20</span>
+                    </td>
+                    <td><span class="badge badge-pending">Upcoming</span></td>
+                    <td>
+                      <div class="actions-cell">
+                        <button class="btn btn-secondary btn-icon btn-sm" data-id="CLS-002" data-action="edit-class"><i class="fa-solid fa-pen"></i></button>
+                        <button class="btn btn-danger btn-icon btn-sm" data-id="CLS-002" data-action="delete-class"><i class="fa-solid fa-trash"></i></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div style="font-weight:700;color:var(--text-primary);">Power Lifting</div>
+                      <div style="font-size:11px;color:var(--text-muted);">Strength · 90 min</div>
+                    </td>
+                    <td>
+                      <div class="member-cell">
+                        <div class="mini-avatar orange">MT</div>
+                        <span style="color:var(--text-secondary);">Mike Torres</span>
+                      </div>
+                    </td>
+                    <td style="color:var(--text-secondary);">Jul 15, 2025</td>
+                    <td style="color:var(--accent);font-weight:600;">5:30 PM</td>
+                    <td>
+                      <span style="font-weight:600;color:var(--text-primary);">8</span>
+                      <span style="color:var(--text-muted);">/15</span>
+                    </td>
+                    <td><span class="badge badge-pending">Upcoming</span></td>
+                    <td>
+                      <div class="actions-cell">
+                        <button class="btn btn-secondary btn-icon btn-sm" data-id="CLS-003" data-action="edit-class"><i class="fa-solid fa-pen"></i></button>
+                        <button class="btn btn-danger btn-icon btn-sm" data-id="CLS-003" data-action="delete-class"><i class="fa-solid fa-trash"></i></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div style="font-weight:700;color:var(--text-primary);">Cardio Burn</div>
+                      <div style="font-size:11px;color:var(--text-muted);">Cardio · 45 min</div>
+                    </td>
+                    <td>
+                      <div class="member-cell">
+                        <div class="mini-avatar purple">PK</div>
+                        <span style="color:var(--text-secondary);">Priya Kumar</span>
+                      </div>
+                    </td>
+                    <td style="color:var(--text-secondary);">Jul 16, 2025</td>
+                    <td style="color:var(--accent);font-weight:600;">7:00 AM</td>
+                    <td>
+                      <span style="font-weight:600;color:var(--text-primary);">20</span>
+                      <span style="color:var(--text-muted);">/30</span>
+                    </td>
+                    <td><span class="badge badge-pending">Upcoming</span></td>
+                    <td>
+                      <div class="actions-cell">
+                        <button class="btn btn-secondary btn-icon btn-sm" data-id="CLS-004" data-action="edit-class"><i class="fa-solid fa-pen"></i></button>
+                        <button class="btn btn-danger btn-icon btn-sm" data-id="CLS-004" data-action="delete-class"><i class="fa-solid fa-trash"></i></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div style="font-weight:700;color:var(--text-primary);">CrossFit Challenge</div>
+                      <div style="font-size:11px;color:var(--text-muted);">CrossFit · 60 min</div>
+                    </td>
+                    <td>
+                      <div class="member-cell">
+                        <div class="mini-avatar orange">MT</div>
+                        <span style="color:var(--text-secondary);">Mike Torres</span>
+                      </div>
+                    </td>
+                    <td style="color:var(--text-secondary);">Jul 16, 2025</td>
+                    <td style="color:var(--accent);font-weight:600;">6:00 PM</td>
+                    <td>
+                      <span style="font-weight:600;color:var(--text-primary);">14</span>
+                      <span style="color:var(--text-muted);">/20</span>
+                    </td>
+                    <td><span class="badge badge-pending">Upcoming</span></td>
+                    <td>
+                      <div class="actions-cell">
+                        <button class="btn btn-secondary btn-icon btn-sm" data-id="CLS-005" data-action="edit-class"><i class="fa-solid fa-pen"></i></button>
+                        <button class="btn btn-danger btn-icon btn-sm" data-id="CLS-005" data-action="delete-class"><i class="fa-solid fa-trash"></i></button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="classes.js"></script>
+</body>
+</html>

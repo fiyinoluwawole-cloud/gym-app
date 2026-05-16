@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Reports — IRONPEAK Gym</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body class="dashboard-body">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon"><i class="fa-solid fa-dumbbell"></i></div>
+      <div>
+        <div class="brand-text">IRON<span>PEAK</span></div>
+        <div class="brand-sub">Management</div>
+      </div>
+    </div>
+    <div class="sidebar-user">
+      <div class="user-avatar">SA</div>
+      <div class="user-info">
+        <div class="user-name">Super Admin</div>
+        <div class="user-role">Administrator</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Main</div>
+      <a href="admin-dashboard.html" class="nav-item"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+      <a href="members.html" class="nav-item"><i class="fa-solid fa-users"></i> Members</a>
+      <a href="trainers.html" class="nav-item"><i class="fa-solid fa-person-running"></i> Trainers</a>
+      <a href="classes.html" class="nav-item"><i class="fa-solid fa-calendar-days"></i> Classes</a>
+      <div class="nav-section-label">Finance</div>
+      <a href="payments.html" class="nav-item"><i class="fa-solid fa-credit-card"></i> Payments</a>
+      <div class="nav-section-label">Operations</div>
+      <a href="attendance.html" class="nav-item"><i class="fa-solid fa-clipboard-check"></i> Attendance</a>
+      <a href="reports.html" class="nav-item active"><i class="fa-solid fa-chart-bar"></i> Reports</a>
+    </nav>
+    <div class="nav-logout">
+      <a href="index.html" class="nav-item"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+    </div>
+  </aside>
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="topbar-title">Reports</div>
+      <div class="topbar-breadcrumb">
+        <span>Home</span><span class="bc-sep">/</span><span class="bc-current">Reports & Analytics</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-btn"><i class="fa-solid fa-bell"></i><span class="badge-dot"></span></div>
+      <div class="topbar-avatar">SA</div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="main-content">
+
+    <div class="page-header">
+      <div class="page-header-left">
+        <h1>Reports & Analytics</h1>
+        <p>A summary of gym performance metrics</p>
+      </div>
+      <div class="page-header-right">
+        <select class="form-select" id="reportPeriod" style="width:auto;">
+          <option value="month">This Month</option>
+          <option value="quarter">This Quarter</option>
+          <option value="year">This Year</option>
+        </select>
+        <button class="btn btn-secondary btn-sm" id="printReportBtn">
+          <i class="fa-solid fa-print"></i> Print Report
+        </button>
+        <button class="btn btn-primary btn-sm" id="exportReportBtn">
+          <i class="fa-solid fa-download"></i> Export PDF
+        </button>
+      </div>
+    </div>
+
+    <!-- KPI Summary Cards -->
+    <div class="stats-grid" style="margin-bottom:28px;" id="reportsKpiGrid">
+      <div class="stat-card accent-orange">
+        <div class="stat-card-top"><div class="stat-icon orange"><i class="fa-solid fa-users"></i></div><span class="stat-change up"><i class="fa-solid fa-arrow-up"></i> 12%</span></div>
+        <div class="stat-value">248</div>
+        <div class="stat-label">Total Members</div>
+      </div>
+      <div class="stat-card accent-green">
+        <div class="stat-card-top"><div class="stat-icon green"><i class="fa-solid fa-circle-check"></i></div><span class="stat-change up"><i class="fa-solid fa-arrow-up"></i> 8%</span></div>
+        <div class="stat-value">196</div>
+        <div class="stat-label">Active Members</div>
+      </div>
+      <div class="stat-card accent-red">
+        <div class="stat-card-top"><div class="stat-icon red"><i class="fa-solid fa-circle-xmark"></i></div><span class="stat-change down"><i class="fa-solid fa-arrow-down"></i> 3%</span></div>
+        <div class="stat-value">52</div>
+        <div class="stat-label">Expired Members</div>
+      </div>
+      <div class="stat-card accent-blue">
+        <div class="stat-card-top"><div class="stat-icon blue"><i class="fa-solid fa-dollar-sign"></i></div><span class="stat-change up"><i class="fa-solid fa-arrow-up"></i> 18%</span></div>
+        <div class="stat-value">$24.6K</div>
+        <div class="stat-label">Total Revenue</div>
+      </div>
+      <div class="stat-card accent-purple">
+        <div class="stat-card-top"><div class="stat-icon purple"><i class="fa-solid fa-clipboard-check"></i></div><span class="stat-change up"><i class="fa-solid fa-arrow-up"></i> 5%</span></div>
+        <div class="stat-value">84</div>
+        <div class="stat-label">Today's Attendance</div>
+      </div>
+    </div>
+
+    <!-- Charts Row -->
+    <div class="grid-2" style="margin-bottom:24px;">
+      <div class="card" id="revenueChartCard">
+        <div class="card-header">
+          <h3><i class="fa-solid fa-chart-line"></i> Revenue Over Time</h3>
+          <div style="display:flex;gap:6px;">
+            <button class="btn btn-secondary btn-sm chart-period-btn active" data-period="monthly">Monthly</button>
+            <button class="btn btn-secondary btn-sm chart-period-btn" data-period="weekly">Weekly</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <!-- JS Chart renders here -->
+          <canvas id="revenueChart" style="display:none;"></canvas>
+          <div class="chart-placeholder" id="revenueChartPlaceholder">
+            <i class="fa-solid fa-chart-line"></i>
+            <p>Revenue Chart — Connect Chart.js to render</p>
+          </div>
+          <!-- Placeholder bar visualization -->
+          <div id="revenueBarViz" style="display:flex; align-items:flex-end; gap:6px; height:180px; padding:0 4px;">
+            <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:6px;">
+              <div style="width:100%; background:linear-gradient(to top,var(--accent),var(--accent-dim)); border-radius:4px 4px 0 0; height:65%; opacity:0.7; transition:height 0.5s;"></div>
+              <span style="font-size:10px;color:var(--text-muted);">Jan</span>
+            </div>
+            <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:6px;">
+              <div style="width:100%; background:linear-gradient(to top,var(--accent),var(--accent-dim)); border-radius:4px 4px 0 0; height:55%;opacity:0.7;"></div>
+              <span style="font-size:10px;color:var(--text-muted);">Feb</span>
+            </div>
+            <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:6px;">
+              <div style="width:100%; background:linear-gradient(to top,var(--accent),var(--accent-dim)); border-radius:4px 4px 0 0; height:72%;opacity:0.8;"></div>
+              <span style="font-size:10px;color:var(--text-muted);">Mar</span>
+            </div>
+            <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:6px;">
+              <div style="width:100%; background:linear-gradient(to top,var(--accent),var(--accent-dim)); border-radius:4px 4px 0 0; height:60%;opacity:0.7;"></div>
+              <span style="font-size:10px;color:var(--text-muted);">Apr</span>
+            </div>
+            <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:6px;">
+              <div style="width:100%; background:linear-gradient(to top,var(--accent),var(--accent-dim)); border-radius:4px 4px 0 0; height:80%;opacity:0.9;"></div>
+              <span style="font-size:10px;color:var(--text-muted);">May</span>
+            </div>
+            <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:6px;">
+              <div style="width:100%; background:linear-gradient(to top,var(--accent),var(--accent-dim)); border-radius:4px 4px 0 0; height:68%;opacity:0.8;"></div>
+              <span style="font-size:10px;color:var(--text-muted);">Jun</span>
+            </div>
+            <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:6px;">
+              <div style="width:100%; background:linear-gradient(to top,var(--accent),#f5a623); border-radius:4px 4px 0 0; height:100%; box-shadow:0 0 12px rgba(245,166,35,0.4);"></div>
+              <span style="font-size:10px;color:var(--accent);font-weight:700;">Jul</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="memberGrowthCard">
+        <div class="card-header">
+          <h3><i class="fa-solid fa-chart-bar"></i> Member Growth</h3>
+        </div>
+        <div class="card-body">
+          <canvas id="memberGrowthChart" style="display:none;"></canvas>
+          <div id="memberGrowthViz" style="display:flex; align-items:flex-end; gap:6px; height:180px; padding:0 4px;">
+            <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:6px;">
+              <div style="width:100%; background:linear-gradient(to top,var(--accent-blue),#6ab0fc); border-radius:4px 4px 0 0; height:45%; opacity:0.7;"></div>
+              <span style="font-size:10px;color:var(--text-muted);">Jan</span>
+            </div>
+            <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:6px;">
+              <div style="width:100%; background:linear-gradient(to top,var(--accent-blue),#6ab0fc); border-radius:4px 4px 0 0; height:52%;opacity:0.7;"></div>
+              <span style="font-size:10px;color:var(--text-muted);">Feb</span>
+            </div>
+            <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:6px;">
+              <div style="width:100%; background:linear-gradient(to top,var(--accent-blue),#6ab0fc); border-radius:4px 4px 0 0; height:60%;opacity:0.8;"></div>
+              <span style="font-size:10px;color:var(--text-muted);">Mar</span>
+            </div>
+            <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:6px;">
+              <div style="width:100%; background:linear-gradient(to top,var(--accent-blue),#6ab0fc); border-radius:4px 4px 0 0; height:68%;opacity:0.8;"></div>
+              <span style="font-size:10px;color:var(--text-muted);">Apr</span>
+            </div>
+            <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:6px;">
+              <div style="width:100%; background:linear-gradient(to top,var(--accent-blue),#6ab0fc); border-radius:4px 4px 0 0; height:74%;opacity:0.9;"></div>
+              <span style="font-size:10px;color:var(--text-muted);">May</span>
+            </div>
+            <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:6px;">
+              <div style="width:100%; background:linear-gradient(to top,var(--accent-blue),#6ab0fc); border-radius:4px 4px 0 0; height:82%;opacity:0.9;"></div>
+              <span style="font-size:10px;color:var(--text-muted);">Jun</span>
+            </div>
+            <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:6px;">
+              <div style="width:100%; background:linear-gradient(to top,var(--accent-blue),#6ab0fc); border-radius:4px 4px 0 0; height:100%; box-shadow:0 0 12px rgba(61,142,248,0.4);"></div>
+              <span style="font-size:10px;color:var(--accent-blue);font-weight:700;">Jul</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Detail Metrics Row -->
+    <div class="grid-3" style="margin-bottom:24px;">
+
+      <!-- Most Booked Class -->
+      <div class="card" id="mostBookedClassCard">
+        <div class="card-header">
+          <h3><i class="fa-solid fa-star"></i> Most Booked Classes</h3>
+        </div>
+        <div class="card-body" style="display:flex;flex-direction:column;gap:14px;" id="mostBookedList">
+          <div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:5px;">
+              <span style="font-size:13px;font-weight:600;color:var(--text-primary);">Morning HIIT Blast</span>
+              <span style="font-size:13px;font-weight:700;color:var(--accent);">92%</span>
+            </div>
+            <div class="progress-bar-wrap">
+              <div class="progress-bar" style="width:92%;"></div>
+            </div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:5px;">
+              <span style="font-size:13px;font-weight:600;color:var(--text-primary);">CrossFit Challenge</span>
+              <span style="font-size:13px;font-weight:700;color:var(--accent);">78%</span>
+            </div>
+            <div class="progress-bar-wrap">
+              <div class="progress-bar" style="width:78%;"></div>
+            </div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:5px;">
+              <span style="font-size:13px;font-weight:600;color:var(--text-primary);">Power Lifting</span>
+              <span style="font-size:13px;font-weight:700;color:var(--accent);">62%</span>
+            </div>
+            <div class="progress-bar-wrap">
+              <div class="progress-bar" style="width:62%;"></div>
+            </div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:5px;">
+              <span style="font-size:13px;font-weight:600;color:var(--text-primary);">Yoga & Flexibility</span>
+              <span style="font-size:13px;font-weight:700;color:var(--accent);">55%</span>
+            </div>
+            <div class="progress-bar-wrap">
+              <div class="progress-bar" style="width:55%;"></div>
+            </div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:5px;">
+              <span style="font-size:13px;font-weight:600;color:var(--text-primary);">Cardio Burn</span>
+              <span style="font-size:13px;font-weight:700;color:var(--accent);">48%</span>
+            </div>
+            <div class="progress-bar-wrap">
+              <div class="progress-bar" style="width:48%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Daily Attendance Summary -->
+      <div class="card" id="dailyAttendanceCard">
+        <div class="card-header">
+          <h3><i class="fa-solid fa-calendar-check"></i> Daily Attendance</h3>
+        </div>
+        <div class="card-body" id="dailyAttList">
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--bg-secondary);border-radius:var(--radius);">
+              <div>
+                <div style="font-weight:600;color:var(--text-primary);">Tuesday, Jul 15</div>
+                <div style="font-size:11px;color:var(--text-muted);">Today</div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-family:var(--font-display);font-size:22px;font-weight:800;color:var(--accent);">84</div>
+                <div style="font-size:11px;color:var(--text-muted);">check-ins</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--bg-secondary);border-radius:var(--radius);">
+              <div>
+                <div style="font-weight:600;color:var(--text-primary);">Monday, Jul 14</div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-family:var(--font-display);font-size:22px;font-weight:800;color:var(--text-primary);">76</div>
+                <div style="font-size:11px;color:var(--text-muted);">check-ins</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--bg-secondary);border-radius:var(--radius);">
+              <div><div style="font-weight:600;color:var(--text-primary);">Sunday, Jul 13</div></div>
+              <div style="text-align:right;">
+                <div style="font-family:var(--font-display);font-size:22px;font-weight:800;color:var(--text-primary);">48</div>
+                <div style="font-size:11px;color:var(--text-muted);">check-ins</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--bg-secondary);border-radius:var(--radius);">
+              <div><div style="font-weight:600;color:var(--text-primary);">Saturday, Jul 12</div></div>
+              <div style="text-align:right;">
+                <div style="font-family:var(--font-display);font-size:22px;font-weight:800;color:var(--text-primary);">92</div>
+                <div style="font-size:11px;color:var(--text-muted);">check-ins</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Membership Plan Breakdown -->
+      <div class="card" id="planBreakdownCard">
+        <div class="card-header">
+          <h3><i class="fa-solid fa-chart-pie"></i> Plan Breakdown</h3>
+        </div>
+        <div class="card-body" id="planBreakdownBody">
+          <!-- Donut placeholder -->
+          <div style="display:flex;justify-content:center;margin-bottom:20px;">
+            <div style="position:relative;width:130px;height:130px;">
+              <svg viewBox="0 0 42 42" style="width:100%;height:100%;transform:rotate(-90deg);">
+                <circle cx="21" cy="21" r="15.91" fill="none" stroke="var(--bg-secondary)" stroke-width="5"/>
+                <circle cx="21" cy="21" r="15.91" fill="none" stroke="var(--accent)" stroke-width="5"
+                  stroke-dasharray="62 38" stroke-dashoffset="0"/>
+                <circle cx="21" cy="21" r="15.91" fill="none" stroke="var(--accent-blue)" stroke-width="5"
+                  stroke-dasharray="38 62" stroke-dashoffset="-62"/>
+              </svg>
+              <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+                <div style="font-family:var(--font-display);font-size:24px;font-weight:800;color:var(--text-primary);">248</div>
+                <div style="font-size:10px;color:var(--text-muted);">Total</div>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <div style="width:12px;height:12px;border-radius:3px;background:var(--accent);"></div>
+                <span style="font-size:13px;color:var(--text-secondary);">Annual Plan</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span style="font-weight:700;color:var(--text-primary);">154</span>
+                <span style="font-size:12px;color:var(--text-muted);">62%</span>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <div style="width:12px;height:12px;border-radius:3px;background:var(--accent-blue);"></div>
+                <span style="font-size:13px;color:var(--text-secondary);">Monthly Plan</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span style="font-weight:700;color:var(--text-primary);">94</span>
+                <span style="font-size:12px;color:var(--text-muted);">38%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+</body>
+</html>
